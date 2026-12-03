@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Syntax highlighting updated to the PSS 3.1 LRM: new keywords (`annotation`, `array`, `as`, `bins`, `bool`, `mutable`, `numeric`, `overlap`, `soft`), annotations (`@doc`, `@code_doc`, user annotations), `compile if/has/assert`, and the `sync_pkg` library.
+- Triple-quoted string special elements: mustache `{{expr}}`, control-flow directives `{% ... %}` / `{%%}`, and embedded comments `{# ... #}` / `{#}`.
+- Embedded C, C++, and SystemVerilog highlighting in target-template exec blocks and functions (`C`, `DPI_C`, `CPP`, `SV`).
+- Highlighting for the core library (Annex C) functions, types, and constants, collection/string methods, coverage `option.*` names, format specifiers, and escaped identifiers.
+
+### Changed
+
+- Numeric literals follow the 3.1 grammar (based literals such as `4'sd12`, floats, `_` separators).
+- Scopes now use standard TextMate names so any color theme applies.
+
+### Removed
+
+- `init` is no longer highlighted as a keyword (not reserved in PSS 3.1).
+- Template `<...>` region that mis-highlighted `<` / `>` comparisons.
+
 ## [1.4.2] - 2025-05-14
 
 ### Fixed

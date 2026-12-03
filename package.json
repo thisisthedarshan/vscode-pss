@@ -66,6 +66,7 @@
         "path": "syntaxes/pss.tmLanguage.json",
         "embeddedLanguages": {
           "meta.embedded.block.c": "c",
+          "meta.embedded.block.cpp": "cpp",
           "meta.embedded.block.sv": "systemverilog"
         }
       },
