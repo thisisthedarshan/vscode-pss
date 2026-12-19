@@ -130,90 +130,1442 @@
   },
   "patterns": [
     {
-      "include": "#comments"
-    },
-    {
-      "include": "#annotation-usage"
-    },
-    {
-      "include": "#target-template"
-    },
-    {
-      "include": "#exec-file"
-    },
-    {
-      "include": "#strings"
-    },
-    {
-      "include": "#numbers"
-    },
-    {
-      "include": "#compile-directive"
-    },
-    {
-      "include": "#declarations"
-    },
-    {
-      "include": "#labels"
-    },
-    {
-      "include": "#keywords"
-    },
-    {
-      "include": "#function-call"
-    },
-    {
-      "include": "#builtins"
-    },
-    {
-      "include": "#scope-resolution"
-    },
-    {
-      "include": "#member-init"
-    },
-    {
-      "include": "#user-types"
-    },
-    {
-      "include": "#constants"
-    },
-    {
-      "include": "#escaped-identifier"
-    },
-    {
-      "include": "#operators"
-    },
-    {
-      "include": "#punctuation"
+      "include": "#statements"
     }
   ],
-  "repository": {
-    "comments": {
+  "injections": {
+    "L:(meta.embedded.block.c.pss | meta.embedded.block.cpp.pss | meta.embedded.block.sv.pss) - (comment.block.template.pss | comment.line.template.pss | meta.embedded.expression.mustache.pss | meta.embedded.directive.pss)": {
       "patterns": [
         {
-          "name": "comment.block.documentation.pss",
-          "begin": "/\\*\\*(?!/)",
-          "end": "\\*/",
+          "include": "#template-elements"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "doc-value": {
+      "patterns": [
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "name": "constant.language.boolean.pss",
+          "match": "\\b(?:true|false)\\b"
+        },
+        {
+          "name": "keyword.operator.range.pss",
+          "match": "\\.\\.|\\bto\\b"
+        },
+        {
+          "name": "keyword.operator.range.pss",
+          "match": "(?<=[\\w')\\]])\\s*-\\s*(?=[-+]?[\\w'(\\[])"
+        },
+        {
+          "name": "keyword.operator.arithmetic.pss",
+          "match": "[-+](?=\\s*[\\d.])"
+        },
+        {
+          "name": "punctuation.section.brackets.pss",
+          "match": "[\\[\\]()]"
+        },
+        {
+          "name": "punctuation.section.braces.pss",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.separator.pss",
+          "match": "[,:]"
+        },
+        {
+          "name": "variable.other.constant.pss",
+          "match": "[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*"
+        }
+      ]
+    },
+    "doc-value-hints": {
+      "patterns": [
+        {
+          "name": "meta.doc.default.pss",
+          "match": "(?<![^\\s*!/(\\[])([@\\\\]default)\\s+((?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*))",
           "captures": {
-            "0": {
-              "name": "punctuation.definition.comment.pss"
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-value"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "meta.doc.range.pss",
+          "match": "(?<![^\\s*!/(\\[])([@\\\\]range)\\s+((?:[\\[(][^\\])]*[\\])]|(?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*)(?:\\s*(?:\\.\\.|:|,|-|\\bto\\b)\\s*(?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*))?))",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-value"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "meta.doc.range.pss",
+          "match": "(?<![^\\s*!/(\\[])([@\\\\](?:min|max))\\s+((?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*))",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-value"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "doc-markdown": {
+      "patterns": [
+        {
+          "name": "markup.inline.raw.string.pss",
+          "match": "(`+)(?!`)(.+?)(?<!`)(\\1)(?!`)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.raw.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.raw.pss"
+            }
+          }
+        },
+        {
+          "name": "markup.bold.markdown.pss markup.italic.markdown.pss",
+          "match": "(?<![\\w*])(\\*\\*\\*|___)(?=[^\\s*_])((?:(?!\\*/).)+?)(?<=[^\\s*_])\\1(?![\\w*/])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.bold.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.bold.pss"
+            }
+          }
+        },
+        {
+          "name": "markup.bold.markdown.pss",
+          "match": "(?<![\\w*])(\\*\\*|__)(?=[^\\s*_])((?:(?!\\*/).)+?)(?<=[^\\s*_])\\1(?![\\w*/])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.bold.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.bold.pss"
+            }
+          }
+        },
+        {
+          "name": "markup.italic.markdown.pss",
+          "match": "(?<![\\w*])(\\*)(?=[^\\s*])((?:(?!\\*/)[^*])+?)(?<=[^\\s*])(\\*)(?![\\w*/])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.italic.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.italic.pss"
+            }
+          }
+        },
+        {
+          "name": "markup.italic.markdown.pss",
+          "match": "(?<![\\w_])(_)(?=[^\\s_])((?:(?!\\*/).)+?)(?<=[^\\s_])(_)(?![\\w_])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.italic.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            },
+            "3": {
+              "name": "punctuation.definition.italic.pss"
+            }
+          }
+        },
+        {
+          "name": "markup.strikethrough.markdown.pss",
+          "match": "(~~)(?=\\S)((?:(?!\\*/).)+?)(?<=\\S)(~~)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.strikethrough.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.strikethrough.pss"
+            }
+          }
+        },
+        {
+          "name": "meta.link.inline.markdown.pss",
+          "match": "(!?\\[)([^\\]]*)(\\])(\\()([^)\\s]*)(?:\\s+(\"[^\"]*\"))?(\\))",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.link.title.begin.pss"
+            },
+            "2": {
+              "name": "string.other.link.title.markdown.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.link.title.end.pss"
+            },
+            "4": {
+              "name": "punctuation.definition.metadata.pss"
+            },
+            "5": {
+              "name": "markup.underline.link.markdown.pss"
+            },
+            "6": {
+              "name": "string.other.link.description.title.pss"
+            },
+            "7": {
+              "name": "punctuation.definition.metadata.pss"
+            }
+          }
+        },
+        {
+          "name": "meta.link.reference.markdown.pss",
+          "match": "(\\[)([^\\]]+)(\\])(\\[)([^\\]]*)(\\])",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.link.title.begin.pss"
+            },
+            "2": {
+              "name": "string.other.link.title.markdown.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.link.title.end.pss"
+            },
+            "4": {
+              "name": "punctuation.definition.constant.begin.pss"
+            },
+            "5": {
+              "name": "constant.other.reference.link.markdown.pss"
+            },
+            "6": {
+              "name": "punctuation.definition.constant.end.pss"
+            }
+          }
+        },
+        {
+          "name": "meta.link.inet.markdown.pss",
+          "match": "(<)((?:https?|ftp|file)://[^>\\s]+|mailto:[^>\\s]+)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.link.pss"
+            },
+            "2": {
+              "name": "markup.underline.link.markdown.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.link.pss"
+            }
+          }
+        },
+        {
+          "name": "markup.underline.link.markdown.pss",
+          "match": "\\b(?:https?|ftp)://[^\\s<>()\\[\\]\"'`]*[^\\s<>()\\[\\]\"'`.,;:*]"
+        },
+        {
+          "name": "meta.tag.inline.html.pss",
+          "match": "(</?)(blockquote|caption|details|summary|center|strike|strong|small|table|cite|code|span|del|dfn|div|img|ins|kbd|pre|sub|sup|var|br|dd|dl|dt|em|h1|h2|h3|h4|h5|h6|hr|li|ol|td|th|tr|tt|ul|a|b|i|p|s|u)\\b((?:[^>*]|\\*(?!/))*?)(/?>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.tag.begin.pss"
+            },
+            "2": {
+              "name": "entity.name.tag.html.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "name": "entity.other.attribute-name.html.pss",
+                  "match": "[\\w-]+(?==)"
+                },
+                {
+                  "name": "string.quoted.double.html.pss",
+                  "match": "\"[^\"]*\""
+                }
+              ]
+            },
+            "4": {
+              "name": "punctuation.definition.tag.end.pss"
+            }
+          }
+        }
+      ]
+    },
+    "doc-inline": {
+      "patterns": [
+        {
+          "include": "#doc-markdown"
+        },
+        {
+          "name": "constant.character.escape.pss",
+          "match": "\\\\(?:[\\\\@&$#<>%\".|=]|::|---?)"
+        },
+        {
+          "name": "markup.inline.raw.math.pss",
+          "match": "([@\\\\]f\\$)(.*?)([@\\\\]f\\$)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "3": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s*!/(\\[])([@\\\\]b)\\s+(\\S+)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "markup.bold.pss"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s*!/(\\[])([@\\\\](?:em|e|a))\\s+(\\S+)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "markup.italic.pss"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s*!/(\\[])([@\\\\][cp])\\s+(\\S+)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "markup.inline.raw.string.pss"
+            }
+          }
+        },
+        {
+          "match": "(?<![^\\s*!/(\\[])([@\\\\](?:ref|see|sa|link|copydoc|copybrief|copydetails|relates|memberof|extends|implements))\\s+((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:(?:::|\\.|#)[A-Za-z_][A-Za-z0-9_]*)*(?:\\(\\))?)",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "markup.underline.link.pss"
+            }
+          }
+        },
+        {
+          "name": "storage.type.class.doxygen.pss",
+          "match": "(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa|endlink|refitem|anchor|emoji|cite|link|ref|sub|sup|em|a|b|c|e|n|p)\\b(?:\\{[^}]*\\})?"
+        }
+      ]
+    },
+    "doc-decoration": {
+      "name": "punctuation.definition.comment.documentation.pss",
+      "match": "^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)"
+    },
+    "doc-body-block": {
+      "patterns": [
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:pss|)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
             }
           },
           "patterns": [
             {
-              "match": "([@\\\\]param)\\b\\s*(?:\\[(?:in|out|in,\\s*out)\\]\\s*)?(\\w+)",
-              "captures": {
-                "1": {
-                  "name": "storage.type.class.doxygen.pss"
+              "begin": "\\G(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "while": "^(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.pss.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
                 },
-                "2": {
-                  "name": "variable.parameter.pss"
+                {
+                  "include": "$self"
                 }
-              }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:pss|)\\})?(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
             },
             {
-              "match": "[@\\\\](?:file|brief|returns?|retval|author|date|see|deprecated|details|todo|example|version|attention|note|warning|tparam|throws?|since|ref|code|endcode|p|c|b|e|a)\\b",
+              "begin": "\\G(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "while": "^(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.pss.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:c|h|dpi_c|DPI_C|C)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "while": "^(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.c.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:c|h|dpi_c|DPI_C|C)\\})(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
               "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "while": "^(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.c.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:cpp|c\\+\\+|cc|hpp|CPP)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "while": "^(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.cpp.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.cpp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:cpp|c\\+\\+|cc|hpp|CPP)\\})(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "while": "^(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.cpp.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.cpp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:sv|systemverilog|verilog|SV)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "while": "^(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.sv.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.systemverilog"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:sv|systemverilog|verilog|SV)\\})(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "while": "^(?!.*[@\\\\]endcode\\b)(?!.*\\*/)",
+              "contentName": "meta.embedded.block.doc.sv.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.systemverilog"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\S*)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "name": "markup.raw.block.pss",
+              "match": ".+"
+            }
+          ]
+        },
+        {
+          "name": "markup.raw.block.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](verbatim|dot|msc|startuml|htmlonly|latexonly|xmlonly|rtfonly|manonly|docbookonly))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]end(?:\\2|uml))\\b|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            }
+          ]
+        },
+        {
+          "name": "markup.raw.block.math.pss",
+          "begin": "([@\\\\]f[\\[{])",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "([@\\\\]f[\\]}])|(?=\\*/)",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](?:brief|short))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "(?=\\*/)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+          "contentName": "meta.paragraph.brief.pss strong.brief.pss",
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "include": "#doc-inline"
+            }
+          ]
+        },
+        {
+          "name": "meta.paragraph.param.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](?:param|tparam|arg))(?:\\s*(\\[)\\s*((?:in|out)(?:\\s*,?\\s*(?:in|out))?)\\s*(\\]))?\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\.\\.\\.)(?:\\s*,\\s*(?:[A-Za-z_][A-Za-z0-9_]*|\\.\\.\\.))*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.parameters.begin.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "name": "keyword.other.parameter.direction.$0.pss",
+                  "match": "in|out"
+                }
+              ]
+            },
+            "4": {
+              "name": "punctuation.definition.parameters.end.pss"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "name": "variable.parameter.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*|\\.\\.\\."
+                },
+                {
+                  "name": "punctuation.separator.comma.pss",
+                  "match": ","
+                }
+              ]
+            }
+          },
+          "end": "(?=\\*/)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "include": "#doc-value-hints"
+            },
+            {
+              "include": "#doc-inline"
+            }
+          ]
+        },
+        {
+          "match": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(#{1,6})\\s+((?:(?!\\*/).)*?)(?:\\s+#+)?\\s*(?=\\*/|$)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "markup.heading.markdown.pss punctuation.definition.heading.pss"
+            },
+            "3": {
+              "name": "markup.heading.markdown.pss",
+              "patterns": [
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^(?:((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*([-+]|-#|\\d+[.)])|(\\s*\\*+)\\s+(\\*))(?=\\s)(?:\\s+(\\[[ xX]\\]))?",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.list.begin.markdown.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "4": {
+              "name": "punctuation.definition.list.begin.markdown.pss"
+            },
+            "5": {
+              "name": "constant.language.checkbox.pss"
+            }
+          }
+        },
+        {
+          "match": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(>)(?=\\s)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.quote.begin.markdown.pss"
+            }
+          }
+        },
+        {
+          "match": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*((?:-\\s*){3,}|(?:_\\s*){3,})$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "meta.separator.markdown.pss"
+            }
+          }
+        },
+        {
+          "include": "#doc-decoration"
+        },
+        {
+          "include": "#doc-inline"
+        }
+      ]
+    },
+    "doc-body-line": {
+      "patterns": [
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:pss|)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "contentName": "meta.embedded.block.doc.pss.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:pss|)\\})?(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "contentName": "meta.embedded.block.doc.pss.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:c|h|dpi_c|DPI_C|C)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "contentName": "meta.embedded.block.doc.c.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:c|h|dpi_c|DPI_C|C)\\})(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "contentName": "meta.embedded.block.doc.c.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:cpp|c\\+\\+|cc|hpp|CPP)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "contentName": "meta.embedded.block.doc.cpp.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.cpp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:cpp|c\\+\\+|cc|hpp|CPP)\\})(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "contentName": "meta.embedded.block.doc.cpp.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.cpp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\{?\\.?(?:sv|systemverilog|verilog|SV)\\}?)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}))",
+              "contentName": "meta.embedded.block.doc.sv.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.systemverilog"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "meta.code.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\]code)(\\{\\.(?:sv|systemverilog|verilog|SV)\\})(?=\\s|$)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]endcode)\\b|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "begin": "\\G(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "while": "^(?=(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))(?!.*[@\\\\]endcode\\b)",
+              "contentName": "meta.embedded.block.doc.sv.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "source.systemverilog"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "markup.fenced_code.block.doc.pss",
+          "begin": "(?:^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?|\\G)\\s*(`{3,}|~{3,})\\s*(\\S*)\\s*$",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            },
+            "3": {
+              "name": "fenced_code.block.language.pss"
+            }
+          },
+          "end": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(\\2)|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.markdown.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "name": "markup.raw.block.pss",
+              "match": ".+"
+            }
+          ]
+        },
+        {
+          "name": "markup.raw.block.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](verbatim|dot|msc|startuml|htmlonly|latexonly|xmlonly|rtfonly|manonly|docbookonly))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "(?<![^\\s*!/(\\[])([@\\\\]end(?:\\2|uml))\\b|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            }
+          ]
+        },
+        {
+          "name": "markup.raw.block.math.pss",
+          "begin": "([@\\\\]f[\\[{])",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "([@\\\\]f[\\]}])|(?=^(?!\\s*//[/!]))",
+          "endCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](?:brief|short))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "(?=^(?!\\s*//[/!]))|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+          "contentName": "meta.paragraph.brief.pss strong.brief.pss",
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "include": "#doc-inline"
+            }
+          ]
+        },
+        {
+          "name": "meta.paragraph.param.doxygen.pss",
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](?:param|tparam|arg))(?:\\s*(\\[)\\s*((?:in|out)(?:\\s*,?\\s*(?:in|out))?)\\s*(\\]))?\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\.\\.\\.)(?:\\s*,\\s*(?:[A-Za-z_][A-Za-z0-9_]*|\\.\\.\\.))*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.parameters.begin.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "name": "keyword.other.parameter.direction.$0.pss",
+                  "match": "in|out"
+                }
+              ]
+            },
+            "4": {
+              "name": "punctuation.definition.parameters.end.pss"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "name": "variable.parameter.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*|\\.\\.\\."
+                },
+                {
+                  "name": "punctuation.separator.comma.pss",
+                  "match": ","
+                }
+              ]
+            }
+          },
+          "end": "(?=^(?!\\s*//[/!]))|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+          "patterns": [
+            {
+              "include": "#doc-decoration"
+            },
+            {
+              "include": "#doc-value-hints"
+            },
+            {
+              "include": "#doc-inline"
+            }
+          ]
+        },
+        {
+          "match": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(#{1,6})\\s+((?:(?!\\*/).)*?)(?:\\s+#+)?\\s*(?=\\*/|$)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "markup.heading.markdown.pss punctuation.definition.heading.pss"
+            },
+            "3": {
+              "name": "markup.heading.markdown.pss",
+              "patterns": [
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^(?:((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*([-+]|-#|\\d+[.)])|(\\s*\\*+)\\s+(\\*))(?=\\s)(?:\\s+(\\[[ xX]\\]))?",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.list.begin.markdown.pss"
+            },
+            "3": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "4": {
+              "name": "punctuation.definition.list.begin.markdown.pss"
+            },
+            "5": {
+              "name": "constant.language.checkbox.pss"
+            }
+          }
+        },
+        {
+          "match": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*(>)(?=\\s)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.quote.begin.markdown.pss"
+            }
+          }
+        },
+        {
+          "match": "^((?:\\s*\\*+(?=\\s)|\\s*//[/!]<?))?\\s*((?:-\\s*){3,}|(?:_\\s*){3,})$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "meta.separator.markdown.pss"
+            }
+          }
+        },
+        {
+          "include": "#doc-decoration"
+        },
+        {
+          "include": "#doc-inline"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.pss",
+          "begin": "(/\\*(?:\\*{2,}(?=\\s*$)|[*!](?![*/])))(<)?",
+          "end": "\\**\\*/",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.begin.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.comment.member.pss"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.end.documentation.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?!\\s*(?:\\*+\\s+)?[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)(?!\\s*(?:`{3,}|~{3,}))",
+              "end": "(?<=[.!?])(?=\\s)|(?=\\*/)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+              "contentName": "meta.paragraph.brief.pss strong.brief.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            },
+            {
+              "include": "#doc-body-block"
             }
           ]
         },
@@ -226,6 +1578,37 @@
               "name": "punctuation.definition.comment.pss"
             }
           }
+        },
+        {
+          "name": "comment.line.documentation.pss",
+          "begin": "(//(?:/(?!/)|!))(<)?",
+          "end": "^(?!\\s*//[/!])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.documentation.pss"
+            },
+            "2": {
+              "name": "punctuation.definition.comment.member.pss"
+            }
+          },
+          "patterns": [
+            {
+              "begin": "\\G(?!\\s*(?:\\*+\\s+)?[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)(?!\\s*(?:`{3,}|~{3,}))",
+              "end": "(?<=[.!?])(?=\\s)|(?=^(?!\\s*//[/!]))|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+              "contentName": "meta.paragraph.brief.pss strong.brief.pss",
+              "patterns": [
+                {
+                  "include": "#doc-decoration"
+                },
+                {
+                  "include": "#doc-inline"
+                }
+              ]
+            },
+            {
+              "include": "#doc-body-line"
+            }
+          ]
         },
         {
           "name": "comment.line.double-slash.pss",
@@ -254,12 +1637,12 @@
             "3": {
               "patterns": [
                 {
-                  "match": "\\b(?:code_doc|doc)\\b",
-                  "name": "support.type.annotation.pss"
+                  "name": "support.type.annotation.pss",
+                  "match": "\\b(?:code_doc|doc)\\b"
                 },
                 {
-                  "match": ".+",
-                  "name": "entity.name.type.annotation.pss"
+                  "name": "entity.name.type.annotation.pss",
+                  "match": ".+"
                 }
               ]
             }
@@ -270,7 +1653,7 @@
     "mustache": {
       "name": "meta.embedded.expression.mustache.pss",
       "begin": "\\{\\{",
-      "end": "\\}\\}",
+      "end": "\\}\\}|(?=\"\"\")",
       "beginCaptures": {
         "0": {
           "name": "punctuation.section.embedded.begin.pss"
@@ -296,7 +1679,7 @@
         {
           "name": "meta.embedded.directive.pss",
           "begin": "\\{%",
-          "end": "%\\}",
+          "end": "%\\}|(?=\"\"\")",
           "beginCaptures": {
             "0": {
               "name": "punctuation.section.embedded.begin.pss"
@@ -309,6 +1692,12 @@
           },
           "patterns": [
             {
+              "include": "#declaration-statement"
+            },
+            {
+              "include": "#variable-declarations"
+            },
+            {
               "include": "#expression"
             }
           ]
@@ -320,7 +1709,7 @@
         {
           "name": "comment.line.template.pss",
           "begin": "\\{#\\}",
-          "end": "$",
+          "end": "$|(?=\"\"\")",
           "beginCaptures": {
             "0": {
               "name": "punctuation.definition.comment.pss"
@@ -330,12 +1719,25 @@
         {
           "name": "comment.block.template.pss",
           "begin": "\\{#",
-          "end": "#\\}",
+          "end": "#\\}|(?=\"\"\")",
           "captures": {
             "0": {
               "name": "punctuation.definition.comment.pss"
             }
           }
+        }
+      ]
+    },
+    "template-elements": {
+      "patterns": [
+        {
+          "include": "#template-comment"
+        },
+        {
+          "include": "#template-directive"
+        },
+        {
+          "include": "#mustache"
         }
       ]
     },
@@ -346,7 +1748,7 @@
     "string-double": {
       "name": "string.quoted.double.pss",
       "begin": "\"(?!\"\")",
-      "end": "\"|(?=$)",
+      "end": "\"|$",
       "beginCaptures": {
         "0": {
           "name": "punctuation.definition.string.begin.pss"
@@ -360,7 +1762,7 @@
       "patterns": [
         {
           "name": "constant.character.escape.pss",
-          "match": "\\\\(?:[0-7]{3}|['\\\"?\\\\abfnrtv])"
+          "match": "\\\\(?:[0-7]{3}|['\"?\\\\abfnrtv])"
         },
         {
           "name": "invalid.illegal.unknown-escape.pss",
@@ -387,24 +1789,174 @@
       },
       "patterns": [
         {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-directive"
-        },
-        {
-          "include": "#mustache"
+          "include": "#template-elements"
         },
         {
           "include": "#format-specifier"
         }
       ]
     },
+    "strings": {
+      "patterns": [
+        {
+          "include": "#string-triple"
+        },
+        {
+          "include": "#string-double"
+        }
+      ]
+    },
+    "template-body-c": {
+      "name": "meta.target-template.c.pss",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.begin.pss"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.end.pss"
+        }
+      },
+      "contentName": "meta.embedded.block.c.pss",
+      "patterns": [
+        {
+          "begin": "\\G(?!.*\"\"\")",
+          "while": "^(?!.*\"\"\")",
+          "patterns": [
+            {
+              "include": "#template-elements"
+            },
+            {
+              "include": "source.c"
+            }
+          ]
+        },
+        {
+          "include": "#template-elements"
+        },
+        {
+          "include": "source.c"
+        }
+      ]
+    },
+    "template-body-cpp": {
+      "name": "meta.target-template.cpp.pss",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.begin.pss"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.end.pss"
+        }
+      },
+      "contentName": "meta.embedded.block.cpp.pss",
+      "patterns": [
+        {
+          "begin": "\\G(?!.*\"\"\")",
+          "while": "^(?!.*\"\"\")",
+          "patterns": [
+            {
+              "include": "#template-elements"
+            },
+            {
+              "include": "source.cpp"
+            }
+          ]
+        },
+        {
+          "include": "#template-elements"
+        },
+        {
+          "include": "source.cpp"
+        }
+      ]
+    },
+    "template-body-sv": {
+      "name": "meta.target-template.sv.pss",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.begin.pss"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.end.pss"
+        }
+      },
+      "contentName": "meta.embedded.block.sv.pss",
+      "patterns": [
+        {
+          "begin": "\\G(?!.*\"\"\")",
+          "while": "^(?!.*\"\"\")",
+          "patterns": [
+            {
+              "include": "#template-elements"
+            },
+            {
+              "include": "source.systemverilog"
+            }
+          ]
+        },
+        {
+          "include": "#template-elements"
+        },
+        {
+          "include": "source.systemverilog"
+        }
+      ]
+    },
+    "template-body-generic": {
+      "name": "meta.target-template.generic.pss",
+      "begin": "\"\"\"",
+      "end": "\"\"\"",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.begin.pss"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.triple.pss punctuation.definition.string.end.pss"
+        }
+      },
+      "contentName": "string.unquoted.target-template.pss",
+      "patterns": [
+        {
+          "begin": "\\G(?!.*\"\"\")",
+          "while": "^(?!.*\"\"\")",
+          "patterns": [
+            {
+              "include": "#template-elements"
+            }
+          ]
+        },
+        {
+          "include": "#template-elements"
+        }
+      ]
+    },
+    "exec-block-tag": {
+      "match": "((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s*(?=\\{|:(?!:))",
+      "captures": {
+        "1": {
+          "name": "entity.name.type.tag.pss"
+        }
+      }
+    },
     "target-template": {
       "patterns": [
         {
           "name": "meta.exec.target-template.pss",
-          "begin": "\\b(exec)\\s+(declaration|post_solve|init_down|pre_solve|run_start|pre_body|init_up|run_end|header|body)\\s+((?i:C))\\s*(=)",
+          "begin": "\\b(exec)\\s+(declaration|post_solve|init_down|pre_solve|run_start|pre_body|init_up|run_end|header|body)\\s+((?i:DPI_C|C))\\s*(=)",
           "beginCaptures": {
             "1": {
               "name": "storage.type.exec.pss"
@@ -419,43 +1971,19 @@
               "name": "keyword.operator.assignment.pss"
             }
           },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
+          "end": "(?<=\"\"\")|(?=;)",
           "patterns": [
             {
               "include": "#comments"
             },
             {
-              "name": "meta.target-template.c.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.c",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.c"
-                }
-              ]
+              "include": "#template-body-c"
             },
             {
               "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
             },
             {
               "include": "#expression"
@@ -464,7 +1992,7 @@
         },
         {
           "name": "meta.function.target-template.pss",
-          "begin": "\\b(target)\\s+((?i:C))\\s+(?:(static)\\s+)?(function)\\b",
+          "begin": "\\b(target)\\s+((?i:DPI_C|C))\\s+(?:(static)\\s+)?(function)\\b",
           "beginCaptures": {
             "1": {
               "name": "storage.modifier.pss"
@@ -479,157 +2007,25 @@
               "name": "storage.type.function.pss"
             }
           },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
+          "end": "(?<=\"\"\")|(?=;)",
           "patterns": [
             {
               "include": "#comments"
             },
             {
-              "name": "meta.target-template.c.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.c",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.c"
-                }
-              ]
-            },
-            {
-              "include": "#expression"
-            }
-          ]
-        },
-        {
-          "name": "meta.exec.target-template.pss",
-          "begin": "\\b(exec)\\s+(declaration|post_solve|init_down|pre_solve|run_start|pre_body|init_up|run_end|header|body)\\s+((?i:DPI_C))\\s*(=)",
-          "beginCaptures": {
-            "1": {
-              "name": "storage.type.exec.pss"
-            },
-            "2": {
-              "name": "entity.name.function.exec.pss"
-            },
-            "3": {
-              "name": "support.constant.language.pss"
-            },
-            "4": {
-              "name": "keyword.operator.assignment.pss"
-            }
-          },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
-          "patterns": [
-            {
-              "include": "#comments"
-            },
-            {
-              "name": "meta.target-template.dpi_c.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.c",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.c"
-                }
-              ]
+              "include": "#template-body-c"
             },
             {
               "include": "#string-double"
             },
             {
-              "include": "#expression"
-            }
-          ]
-        },
-        {
-          "name": "meta.function.target-template.pss",
-          "begin": "\\b(target)\\s+((?i:DPI_C))\\s+(?:(static)\\s+)?(function)\\b",
-          "beginCaptures": {
-            "1": {
-              "name": "storage.modifier.pss"
-            },
-            "2": {
-              "name": "support.constant.language.pss"
-            },
-            "3": {
-              "name": "storage.modifier.pss"
-            },
-            "4": {
-              "name": "storage.type.function.pss"
-            }
-          },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
-          "patterns": [
-            {
-              "include": "#comments"
+              "include": "#function-name"
             },
             {
-              "name": "meta.target-template.dpi_c.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.c",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.c"
-                }
-              ]
+              "include": "#variable-declarations"
+            },
+            {
+              "include": "#type-names"
             },
             {
               "include": "#expression"
@@ -653,43 +2049,19 @@
               "name": "keyword.operator.assignment.pss"
             }
           },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
+          "end": "(?<=\"\"\")|(?=;)",
           "patterns": [
             {
               "include": "#comments"
             },
             {
-              "name": "meta.target-template.cpp.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.cpp",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.cpp"
-                }
-              ]
+              "include": "#template-body-cpp"
             },
             {
               "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
             },
             {
               "include": "#expression"
@@ -713,40 +2085,25 @@
               "name": "storage.type.function.pss"
             }
           },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
+          "end": "(?<=\"\"\")|(?=;)",
           "patterns": [
             {
               "include": "#comments"
             },
             {
-              "name": "meta.target-template.cpp.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.cpp",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.cpp"
-                }
-              ]
+              "include": "#template-body-cpp"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#function-name"
+            },
+            {
+              "include": "#variable-declarations"
+            },
+            {
+              "include": "#type-names"
             },
             {
               "include": "#expression"
@@ -770,43 +2127,19 @@
               "name": "keyword.operator.assignment.pss"
             }
           },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
+          "end": "(?<=\"\"\")|(?=;)",
           "patterns": [
             {
               "include": "#comments"
             },
             {
-              "name": "meta.target-template.sv.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.sv",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.systemverilog"
-                }
-              ]
+              "include": "#template-body-sv"
             },
             {
               "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
             },
             {
               "include": "#expression"
@@ -830,40 +2163,103 @@
               "name": "storage.type.function.pss"
             }
           },
-          "end": "(?<=\\\"\\\"\\\")|(?=;)",
+          "end": "(?<=\"\"\")|(?=;)",
           "patterns": [
             {
               "include": "#comments"
             },
             {
-              "name": "meta.target-template.sv.pss",
-              "begin": "(\"\"\")",
-              "beginCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.begin.pss"
-                }
-              },
-              "end": "(\"\"\")",
-              "endCaptures": {
-                "1": {
-                  "name": "punctuation.definition.string.end.pss"
-                }
-              },
-              "contentName": "meta.embedded.block.sv",
-              "patterns": [
-                {
-                  "include": "#template-comment"
-                },
-                {
-                  "include": "#template-directive"
-                },
-                {
-                  "include": "#mustache"
-                },
-                {
-                  "include": "source.systemverilog"
-                }
-              ]
+              "include": "#template-body-sv"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#function-name"
+            },
+            {
+              "include": "#variable-declarations"
+            },
+            {
+              "include": "#type-names"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "name": "meta.exec.target-template.pss",
+          "begin": "\\b(exec)\\s+(declaration|post_solve|init_down|pre_solve|run_start|pre_body|init_up|run_end|header|body)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.exec.pss"
+            },
+            "2": {
+              "name": "entity.name.function.exec.pss"
+            },
+            "3": {
+              "name": "constant.other.language.pss"
+            },
+            "4": {
+              "name": "keyword.operator.assignment.pss"
+            }
+          },
+          "end": "(?<=\"\"\")|(?=;)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#template-body-generic"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "name": "meta.function.target-template.pss",
+          "begin": "\\b(target)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+(?:(static)\\s+)?(function)\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.modifier.pss"
+            },
+            "2": {
+              "name": "constant.other.language.pss"
+            },
+            "3": {
+              "name": "storage.modifier.pss"
+            },
+            "4": {
+              "name": "storage.type.function.pss"
+            }
+          },
+          "end": "(?<=\"\"\")|(?=;)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#template-body-generic"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#function-name"
+            },
+            {
+              "include": "#variable-declarations"
+            },
+            {
+              "include": "#type-names"
             },
             {
               "include": "#expression"
@@ -873,23 +2269,137 @@
       ]
     },
     "exec-file": {
-      "match": "\\b(exec)\\s+(file)\\b",
-      "captures": {
-        "1": {
-          "name": "storage.type.exec.pss"
-        },
-        "2": {
-          "name": "keyword.other.file.pss"
-        }
-      }
-    },
-    "strings": {
       "patterns": [
         {
-          "include": "#string-triple"
+          "name": "meta.exec.target-file.pss",
+          "begin": "\\b(exec)\\s+(file)\\s+(\"(?:\"\")?[^\"]*\\.(?:c|h)(?:\"\")?\")\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.exec.pss"
+            },
+            "2": {
+              "name": "keyword.other.file.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#strings"
+                }
+              ]
+            },
+            "4": {
+              "name": "keyword.operator.assignment.pss"
+            }
+          },
+          "end": "(?<=\"\"\")|(?=;)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#template-body-c"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
         },
         {
-          "include": "#string-double"
+          "name": "meta.exec.target-file.pss",
+          "begin": "\\b(exec)\\s+(file)\\s+(\"(?:\"\")?[^\"]*\\.(?:cpp|cc|cxx|hpp|hh|hxx|ipp)(?:\"\")?\")\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.exec.pss"
+            },
+            "2": {
+              "name": "keyword.other.file.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#strings"
+                }
+              ]
+            },
+            "4": {
+              "name": "keyword.operator.assignment.pss"
+            }
+          },
+          "end": "(?<=\"\"\")|(?=;)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#template-body-cpp"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "name": "meta.exec.target-file.pss",
+          "begin": "\\b(exec)\\s+(file)\\s+(\"(?:\"\")?[^\"]*\\.(?:sv|svh|v|vh)(?:\"\")?\")\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.exec.pss"
+            },
+            "2": {
+              "name": "keyword.other.file.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#strings"
+                }
+              ]
+            },
+            "4": {
+              "name": "keyword.operator.assignment.pss"
+            }
+          },
+          "end": "(?<=\"\"\")|(?=;)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#template-body-sv"
+            },
+            {
+              "include": "#string-double"
+            },
+            {
+              "include": "#exec-block-tag"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "match": "\\b(exec)\\s+(file)\\b",
+          "captures": {
+            "1": {
+              "name": "storage.type.exec.pss"
+            },
+            "2": {
+              "name": "keyword.other.file.pss"
+            }
+          }
         }
       ]
     },
@@ -936,10 +2446,456 @@
         }
       }
     },
+    "paren-group": {
+      "begin": "\\(",
+      "end": "\\)",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.parens.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#initializer-group"
+        },
+        {
+          "include": "#bracket-group"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "template-args": {
+      "name": "meta.template.arguments.pss",
+      "begin": "(?<=\\b(?:array|list|map|set))\\s*(<)",
+      "end": ">",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.template.begin.pss"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.template.end.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#template-args"
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#type-keywords"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "template-args-capture": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.template.pss",
+          "match": "[<>]"
+        },
+        {
+          "include": "#type-keywords"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "type-keywords": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.pss",
+          "match": "\\b(?:chandle|float32|float64|string|bool|bit|int|void)\\b"
+        },
+        {
+          "name": "storage.type.collection.pss",
+          "match": "\\b(?:array|list|map|set)\\b"
+        }
+      ]
+    },
+    "type-names": {
+      "patterns": [
+        {
+          "include": "#template-args"
+        },
+        {
+          "include": "#type-keywords"
+        },
+        {
+          "match": "((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#builtins"
+                },
+                {
+                  "include": "#scope-resolution"
+                },
+                {
+                  "name": "entity.name.type.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "typedef": {
+      "name": "meta.typedef.pss",
+      "begin": "\\b(typedef)\\b",
+      "end": ";",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.typedef.pss"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.terminator.statement.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "match": "((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))\\s*(?=;)",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.typedef.pss"
+            }
+          }
+        },
+        {
+          "include": "#type-names"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "enum-body": {
+      "name": "meta.enum.body.pss",
+      "begin": "\\{",
+      "end": "\\}",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.braces.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#annotation-usage"
+        },
+        {
+          "match": "(=)([^,}]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.assignment.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "include": "#escaped-identifier"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "enum-declaration": {
+      "patterns": [
+        {
+          "name": "meta.enum.pss",
+          "begin": "\\b(?:(extend)\\s+)?(enum)\\s+((?:::\\s*)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.modifier.extend.pss"
+            },
+            "2": {
+              "name": "storage.type.enum.pss"
+            },
+            "3": {
+              "name": "entity.name.type.enum.pss"
+            }
+          },
+          "end": "(?<=\\})|(?=;)",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#enum-body"
+            },
+            {
+              "match": "(:)(?!:)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.separator.inheritance.pss"
+                }
+              }
+            },
+            {
+              "include": "#type-names"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        }
+      ]
+    },
+    "template-params": {
+      "name": "meta.template.parameters.pss",
+      "begin": "<",
+      "end": ">",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.template.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "match": "\\b(component|resource|monitor|numeric|action|buffer|stream|struct|state|type)\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))",
+          "captures": {
+            "1": {
+              "name": "storage.type.category.pss"
+            },
+            "2": {
+              "name": "entity.name.type.parameter.pss"
+            }
+          }
+        },
+        {
+          "match": "(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.inheritance.pss"
+            }
+          }
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#variable-declarations"
+        },
+        {
+          "include": "#type-names"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "decl-ports": {
+      "name": "meta.parameters.pss",
+      "begin": "\\(",
+      "end": "\\)",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.parens.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#variable-declarations"
+        },
+        {
+          "include": "#statements"
+        }
+      ]
+    },
+    "super-spec": {
+      "match": "(:)(?!:)\\s*((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.inheritance.pss"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#builtins"
+            },
+            {
+              "include": "#scope-resolution"
+            },
+            {
+              "name": "entity.other.inherited-class.pss",
+              "match": "[A-Za-z_][A-Za-z0-9_]*"
+            }
+          ]
+        }
+      }
+    },
+    "type-declaration": {
+      "patterns": [
+        {
+          "match": "\\b(ref)\\s+(annotation|covergroup|component|resource|monitor|action|buffer|stream|struct|symbol|state)\\b(?:\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*[;,=\\[)]))?",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.pss"
+            },
+            "2": {
+              "name": "storage.type.category.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "\\b(type)\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*[,)>=])",
+          "captures": {
+            "1": {
+              "name": "storage.type.category.pss"
+            },
+            "2": {
+              "name": "entity.name.type.parameter.pss"
+            }
+          }
+        },
+        {
+          "match": "\\b(action)\\s+(?=(?:chandle|float32|float64|string|bool|bit|int|array|list|map|set)\\b|(?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*(?:\\s*<[^;{}()]*>)?\\s+[A-Za-z_][A-Za-z0-9_]*\\s*[;,=\\[])",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.pss"
+            }
+          }
+        },
+        {
+          "name": "meta.declaration.symbol.pss",
+          "begin": "\\b(symbol)\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.symbol.pss"
+            },
+            "2": {
+              "name": "entity.name.function.symbol.pss"
+            }
+          },
+          "end": "(?=[{;])",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#decl-ports"
+            }
+          ]
+        },
+        {
+          "name": "meta.declaration.pss",
+          "begin": "\\b(annotation|covergroup|component|resource|monitor|action|buffer|stream|struct|symbol|state)\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.$1.pss"
+            },
+            "2": {
+              "name": "entity.name.type.$1.pss"
+            }
+          },
+          "end": "(?=[{;,)>=])",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#template-params"
+            },
+            {
+              "include": "#decl-ports"
+            },
+            {
+              "include": "#super-spec"
+            },
+            {
+              "match": "(,)\\s*((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.separator.comma.pss"
+                },
+                "2": {
+                  "name": "entity.other.inherited-class.pss"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "meta.declaration.import-class.pss",
+          "begin": "\\b(import)\\s+(class)\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.import.pss"
+            },
+            "2": {
+              "name": "storage.type.class.pss"
+            },
+            "3": {
+              "name": "entity.name.type.class.pss"
+            }
+          },
+          "end": "(?=[{;])",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#super-spec"
+            },
+            {
+              "match": "(,)\\s*((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+              "captures": {
+                "1": {
+                  "name": "punctuation.separator.comma.pss"
+                },
+                "2": {
+                  "name": "entity.other.inherited-class.pss"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
     "declarations": {
       "patterns": [
         {
-          "match": "\\b(package)\\s+((?:[A-Za-z_][A-Za-z0-9_]*)(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+          "match": "\\b(package)\\s+([A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
           "captures": {
             "1": {
               "name": "storage.type.package.pss"
@@ -950,27 +2906,25 @@
           }
         },
         {
-          "match": "\\b(import)\\s+(class)\\s+([A-Za-z_][A-Za-z0-9_]*)",
-          "captures": {
-            "1": {
-              "name": "keyword.other.import.pss"
-            },
-            "2": {
-              "name": "storage.type.class.pss"
-            },
-            "3": {
-              "name": "entity.name.type.class.pss"
-            }
-          }
-        },
-        {
           "match": "\\b(import)\\s+((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)(?:\\s*(::)\\s*(\\*))?(?:\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_]*))?\\s*(?=;)",
           "captures": {
             "1": {
               "name": "keyword.other.import.pss"
             },
             "2": {
-              "name": "entity.name.namespace.pss"
+              "patterns": [
+                {
+                  "include": "#builtins"
+                },
+                {
+                  "name": "entity.name.namespace.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*"
+                },
+                {
+                  "name": "punctuation.separator.scope-resolution.pss",
+                  "match": "::"
+                }
+              ]
             },
             "3": {
               "name": "punctuation.separator.scope-resolution.pss"
@@ -987,7 +2941,7 @@
           }
         },
         {
-          "match": "\\b(extend)\\s+(annotation|component|resource|monitor|action|buffer|stream|struct|state|enum)\\s+((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+          "match": "\\b(extend)\\s+(annotation|component|resource|monitor|action|buffer|stream|struct|state)\\s+((?:::\\s*)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
           "captures": {
             "1": {
               "name": "storage.modifier.extend.pss"
@@ -1001,7 +2955,7 @@
           }
         },
         {
-          "match": "\\b(override)\\s+(action)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(override)\\s+(action)\\s+((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))",
           "captures": {
             "1": {
               "name": "storage.modifier.override.pss"
@@ -1015,44 +2969,7 @@
           }
         },
         {
-          "match": "\\b(annotation|covergroup|component|resource|monitor|action|buffer|stream|struct|symbol|state|enum)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?:<|:(?!:)|\\{|\\(|$))",
-          "captures": {
-            "1": {
-              "name": "storage.type.$1.pss"
-            },
-            "2": {
-              "name": "entity.name.type.$1.pss"
-            }
-          }
-        },
-        {
-          "match": "(?<=[\\w>])\\s*(:)(?!:)\\s*(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)(?=\\s*(?:<[^;{]*>)?\\s*(?:,\\s*[A-Za-z_][A-Za-z0-9_]*\\s*)*\\{)",
-          "captures": {
-            "1": {
-              "name": "punctuation.separator.inheritance.pss"
-            },
-            "2": {
-              "name": "entity.other.inherited-class.pss"
-            }
-          }
-        },
-        {
-          "match": "\\b(typedef)\\b",
-          "name": "storage.type.typedef.pss"
-        },
-        {
-          "match": "\\b(exec)\\s+(declaration|post_solve|init_down|pre_solve|run_start|pre_body|init_up|run_end|header|body)\\b",
-          "captures": {
-            "1": {
-              "name": "storage.type.exec.pss"
-            },
-            "2": {
-              "name": "entity.name.function.exec.pss"
-            }
-          }
-        },
-        {
-          "match": "\\b(import|export)\\s+(?:(target|solve)\\s+)?(?:(C|CPP|SV|DPI_C)\\s+)?(?=(?:static\\s+)?(?:pure\\s+)?function\\b)",
+          "match": "\\b(import|export)\\s+(?:(target|solve)\\s+)?(?:([A-Za-z_][A-Za-z0-9_]*)\\s+)?(?=(?:static\\s+)?(?:pure\\s+)?function\\b)",
           "captures": {
             "1": {
               "name": "keyword.other.$1.pss"
@@ -1061,12 +2978,21 @@
               "name": "storage.modifier.platform.pss"
             },
             "3": {
-              "name": "support.constant.language.pss"
+              "patterns": [
+                {
+                  "name": "storage.modifier.pss",
+                  "match": "\\b(?:static|pure)\\b"
+                },
+                {
+                  "name": "support.constant.language.pss",
+                  "match": ".+"
+                }
+              ]
             }
           }
         },
         {
-          "match": "\\b(export)\\s+(?:(target|solve)\\s+)?(?!function\\b)((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s*(?=\\()",
+          "match": "\\b(export)\\s+(?:(target|solve)\\s+)?(?!function\\b)((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s*(?=\\()",
           "captures": {
             "1": {
               "name": "keyword.other.export.pss"
@@ -1091,13 +3017,27 @@
           }
         },
         {
-          "match": "\\b(constraint)\\s+(?:(numeric|chandle|float32|float64|string|bool|void|bit|int)\\s+)?([A-Za-z_][A-Za-z0-9_]*)(?=\\s*[({])",
+          "match": "\\b(constraint)\\s+(?:(numeric|chandle|float32|float64|string|bool|bit|int)\\s+)?([A-Za-z_][A-Za-z0-9_]*)(?=\\s*[({])",
           "captures": {
             "1": {
               "name": "storage.type.constraint.pss"
             },
             "2": {
-              "name": "storage.type.pss"
+              "name": "storage.type.category.pss"
+            },
+            "3": {
+              "name": "entity.name.function.constraint.pss"
+            }
+          }
+        },
+        {
+          "match": "\\b(constraint)\\s+((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "storage.type.constraint.pss"
+            },
+            "2": {
+              "name": "entity.name.type.pss"
             },
             "3": {
               "name": "entity.name.function.constraint.pss"
@@ -1122,7 +3062,11 @@
               "name": "keyword.other.bins.pss"
             },
             "2": {
-              "name": "variable.other.bin.pss"
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
             }
           }
         },
@@ -1138,7 +3082,7 @@
           }
         },
         {
-          "match": "\\b(type|instance)\\s+((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*(?:::|\\.)\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s+(with)\\s+((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+          "match": "\\b(type)\\s+((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s+(with)\\s+((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
           "captures": {
             "1": {
               "name": "keyword.other.override.pss"
@@ -1155,13 +3099,45 @@
           }
         },
         {
+          "match": "\\b(instance)\\s+([A-Za-z_][A-Za-z0-9_]*(?:\\s*\\[[^\\]]*\\])*(?:\\s*\\.\\s*[A-Za-z_][A-Za-z0-9_]*(?:\\s*\\[[^\\]]*\\])*)*)\\s+(with)\\s+((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.override.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "3": {
+              "name": "keyword.other.with.pss"
+            },
+            "4": {
+              "name": "entity.name.type.pss"
+            }
+          }
+        },
+        {
           "match": "\\b(do)\\s+((?:::)?[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)",
           "captures": {
             "1": {
               "name": "keyword.control.do.pss"
             },
             "2": {
-              "name": "entity.name.type.action.pss"
+              "patterns": [
+                {
+                  "include": "#builtins"
+                },
+                {
+                  "include": "#scope-resolution"
+                },
+                {
+                  "name": "entity.name.type.action.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*"
+                }
+              ]
             }
           }
         },
@@ -1177,45 +3153,554 @@
           }
         },
         {
-          "match": "\\b(pool)\\b",
-          "name": "storage.type.pool.pss"
-        },
-        {
-          "match": "\\b(bind)\\b",
-          "name": "keyword.other.bind.pss"
-        }
-      ]
-    },
-    "labels": {
-      "patterns": [
-        {
-          "match": "^\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(\\[\\s*\\])?\\s*(:)(?![:=/])(?!\\s*(?:coverpoint|cross)\\b)",
+          "match": "\\b(exec)\\s+(declaration|post_solve|init_down|pre_solve|run_start|pre_body|init_up|run_end|header|body)\\b",
           "captures": {
             "1": {
-              "patterns": [
-                {
-                  "match": "\\b(?:protected|private|public)\\b",
-                  "name": "storage.modifier.access.pss"
-                },
-                {
-                  "match": "\\b(?:default)\\b",
-                  "name": "keyword.control.pss"
-                },
-                {
-                  "match": ".+",
-                  "name": "entity.name.label.pss"
-                }
-              ]
+              "name": "storage.type.exec.pss"
             },
             "2": {
-              "name": "punctuation.definition.array.pss"
-            },
-            "3": {
-              "name": "punctuation.separator.label.pss"
+              "name": "entity.name.function.exec.pss"
             }
           }
         }
       ]
+    },
+    "function-name": {
+      "match": "((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.pss"
+        }
+      }
+    },
+    "function-declaration": {
+      "name": "meta.function.pss",
+      "begin": "\\b(function)\\b",
+      "end": "(?=[(;{=])",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#function-name"
+        },
+        {
+          "match": "((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)\\s*(?=;)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.pss"
+            }
+          }
+        },
+        {
+          "include": "#type-names"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "variable-declarations": {
+      "patterns": [
+        {
+          "match": "\\b(chandle|float32|float64|string|bool|bit|int)\\b(\\s*\\[[^\\[\\]]*\\])?(?:\\s*\\b(in)\\s*(\\[[^\\[\\]]*\\]))?\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))\\s*(?=[;,=\\[)>])",
+          "captures": {
+            "1": {
+              "name": "storage.type.primitive.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "3": {
+              "name": "keyword.operator.word.in.pss"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "\\b(numeric)\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))\\s*(?=[;,=\\[)>])",
+          "captures": {
+            "1": {
+              "name": "storage.type.category.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(\\.\\.\\.)\\s*(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*\\))",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.varargs.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "\\b(array|list|map|set)(\\s*<[^;{}()]*>)\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))\\s*(?=[;,=\\[)>])",
+          "captures": {
+            "1": {
+              "name": "storage.type.collection.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#template-args-capture"
+                }
+              ]
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.$\\\\])((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)(\\s*<[^;{}()]*>)?(?:\\s*\\b(in)\\s*(\\[[^\\[\\]]*\\]))?\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))\\s*(?=[;,=\\[)>])",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#builtins"
+                },
+                {
+                  "include": "#scope-resolution"
+                },
+                {
+                  "name": "entity.name.type.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*"
+                }
+              ]
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#template-args-capture"
+                }
+              ]
+            },
+            "3": {
+              "name": "keyword.operator.word.in.pss"
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?<![\\w.$\\\\])((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)(\\s*<[^;{}()]*>)?\\s+(?=(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*\\s*\\()",
+          "captures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#builtins"
+                },
+                {
+                  "include": "#scope-resolution"
+                },
+                {
+                  "name": "entity.name.type.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*"
+                }
+              ]
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#template-args-capture"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "initializer-group": {
+      "begin": "\\{",
+      "end": "\\}",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.braces.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#initializer-group"
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#bracket-group"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "bracket-group": {
+      "begin": "\\[",
+      "end": "\\]",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.brackets.pss"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#initializer-group"
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#bracket-group"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "declarator-list": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "begin": "(=)\\s*(\\{)",
+          "end": "\\}",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.assignment.pss"
+            },
+            "2": {
+              "name": "punctuation.section.braces.pss"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.braces.pss"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#initializer-group"
+            },
+            {
+              "include": "#paren-group"
+            },
+            {
+              "include": "#bracket-group"
+            },
+            {
+              "include": "#expression"
+            }
+          ]
+        },
+        {
+          "match": "(,)\\s*(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*(?:[;,=\\[]|$))",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.comma.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "begin": "(,)(?=\\s*(?://.*)?$)",
+          "end": "(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*(?:[;,=\\[]|$))|(?=[^\\s/])",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.separator.comma.pss"
+            }
+          },
+          "endCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "include": "#bracket-group"
+        },
+        {
+          "include": "#variable-declarations"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "declaration-statement": {
+      "patterns": [
+        {
+          "name": "meta.declaration.variable.pss",
+          "begin": "(?:^|(?<=[;{}%]))\\s*((?:\\b(?:rand|static|const|public|private|protected|input|output|inout|lock|share|action|instance|mutable|ref)\\s+)*)\\b(chandle|float32|float64|string|bool|bit|int)\\b(\\s*\\[[^\\[\\]]*\\])?(?:\\s*\\b(in)\\s*(\\[[^\\[\\]]*\\]))?\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*[;,=\\[])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "name": "storage.modifier.pss",
+                  "match": "\\baction\\b"
+                },
+                {
+                  "include": "#keywords"
+                }
+              ]
+            },
+            "2": {
+              "name": "storage.type.primitive.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "4": {
+              "name": "keyword.operator.word.in.pss"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          },
+          "end": "(?=[;{})]|%\\})|(?<=[^\\s,=(\\[{+\\-*/%&|^<>?:!~])\\s*$",
+          "patterns": [
+            {
+              "include": "#declarator-list"
+            }
+          ]
+        },
+        {
+          "name": "meta.declaration.variable.pss",
+          "begin": "(?:^|(?<=[;{}%]))\\s*((?:\\b(?:rand|static|const|public|private|protected|input|output|inout|lock|share|action|instance|mutable|ref)\\s+)*)\\b(array|list|map|set)(\\s*<[^;{}()]*>)\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*[;,=\\[])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "name": "storage.modifier.pss",
+                  "match": "\\baction\\b"
+                },
+                {
+                  "include": "#keywords"
+                }
+              ]
+            },
+            "2": {
+              "name": "storage.type.collection.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#template-args-capture"
+                }
+              ]
+            },
+            "4": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          },
+          "end": "(?=[;{})]|%\\})|(?<=[^\\s,=(\\[{+\\-*/%&|^<>?:!~])\\s*$",
+          "patterns": [
+            {
+              "include": "#declarator-list"
+            }
+          ]
+        },
+        {
+          "name": "meta.declaration.variable.pss",
+          "begin": "(?:^|(?<=[;{}%]))\\s*((?:\\b(?:rand|static|const|public|private|protected|input|output|inout|lock|share|action|instance|mutable|ref)\\s+)*)((?:::\\s*)?(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)[A-Za-z_][A-Za-z0-9_]*(?:\\s*::\\s*[A-Za-z_][A-Za-z0-9_]*)*)(\\s*<[^;{}()]*>)?(?:\\s*\\b(in)\\s*(\\[[^\\[\\]]*\\]))?\\s+(?!(?:illegal_bins|declaration|ignore_bins|join_branch|join_select|annotation|constraint|covergroup|coverpoint|eventually|join_first|post_solve|component|init_down|join_none|pre_solve|protected|randomize|replicate|run_start|abstract|activity|continue|function|instance|override|parallel|pre_body|resource|schedule|sequence|chandle|compile|default|disable|dynamic|float32|float64|foreach|init_up|monitor|mutable|numeric|overlap|package|private|run_end|typedef|action|assert|atomic|buffer|concat|export|extend|forall|header|import|output|public|repeat|return|select|static|stream|string|struct|symbol|target|unique|array|break|class|const|cover|cross|false|inout|input|match|share|solve|state|super|while|yield|bind|bins|body|bool|dist|else|enum|exec|file|list|lock|null|pool|pure|rand|soft|this|true|type|void|with|bit|has|iff|int|map|ref|set|as|do|if|in)\\b)((?:[A-Za-z_][A-Za-z0-9_]*|\\\\[!-~]+))(?=\\s*[;,=\\[])",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "name": "storage.modifier.pss",
+                  "match": "\\baction\\b"
+                },
+                {
+                  "include": "#keywords"
+                }
+              ]
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#builtins"
+                },
+                {
+                  "include": "#scope-resolution"
+                },
+                {
+                  "name": "entity.name.type.pss",
+                  "match": "[A-Za-z_][A-Za-z0-9_]*"
+                }
+              ]
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#template-args-capture"
+                }
+              ]
+            },
+            "4": {
+              "name": "keyword.operator.word.in.pss"
+            },
+            "5": {
+              "patterns": [
+                {
+                  "include": "#expression"
+                }
+              ]
+            },
+            "6": {
+              "patterns": [
+                {
+                  "include": "#escaped-identifier"
+                }
+              ]
+            }
+          },
+          "end": "(?=[;{})]|%\\})|(?<=[^\\s,=(\\[{+\\-*/%&|^<>?:!~])\\s*$",
+          "patterns": [
+            {
+              "include": "#declarator-list"
+            }
+          ]
+        }
+      ]
+    },
+    "labels": {
+      "match": "(?:^|(?<=[;{]))\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(\\[\\s*\\])?\\s*(:)(?![:=/])(?!\\s*(?:coverpoint|cross)\\b)",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "name": "storage.modifier.access.pss",
+              "match": "\\b(?:protected|private|public)\\b"
+            },
+            {
+              "name": "keyword.control.pss",
+              "match": "\\bdefault\\b"
+            },
+            {
+              "name": "entity.name.label.pss",
+              "match": ".+"
+            }
+          ]
+        },
+        "2": {
+          "name": "punctuation.definition.array.pss"
+        },
+        "3": {
+          "name": "punctuation.separator.label.pss"
+        }
+      }
+    },
+    "iterator": {
+      "match": "(\\()\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(:)(?![:=/])",
+      "captures": {
+        "1": {
+          "name": "punctuation.section.parens.pss"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#escaped-identifier"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.separator.colon.pss"
+        }
+      }
     },
     "keywords": {
       "patterns": [
@@ -1249,7 +3734,7 @@
         },
         {
           "name": "storage.type.primitive.pss",
-          "match": "\\b(?:chandle|float32|float64|string|bool|void|bit|int)\\b"
+          "match": "\\b(?:chandle|float32|float64|string|bool|bit|int|void)\\b"
         },
         {
           "name": "storage.type.collection.pss",
@@ -1285,64 +3770,6 @@
         }
       ]
     },
-    "builtins": {
-      "patterns": [
-        {
-          "name": "support.class.package.pss",
-          "match": "\\b(?:addr_reg_pkg|executor_pkg|sync_pkg|std_pkg)\\b"
-        },
-        {
-          "name": "support.type.pss",
-          "match": "\\b(?:transparent_addr_region_s|transparent_addr_claim_s|transparent_addr_space_c|contiguous_addr_space_c|target_execution_unit_c|empty_executor_trait_s|alloc_access_mode_e|message_verbosity_e|sized_addr_handle_s|addr_region_base_s|addr_space_group_c|alloc_share_mode_e|empty_addr_trait_s|addr_claim_base_s|addr_space_base_c|alloc_base_mode_s|alloc_skip_mode_e|mem_access_desc_s|target_language_e|executor_claim_s|executor_group_c|executor_trait_s|executor_base_c|addr_handle_t|addr_region_s|file_handle_t|file_option_e|addr_claim_s|addr_trait_s|endianness_e|float_base_s|reg_group_c|reg_sized_c|executor_c|reg_access|reg_base_c|channel_c|float32_s|float64_s|packed_s|sizeof_s|node_s|reg_c)\\b"
-        },
-        {
-          "name": "support.constant.pss",
-          "match": "(?<![.\\w])(?:nullfilehandle|LITTLE_ENDIAN|SAME_ADDRESS|BIG_ENDIAN|nullhandle|DONT_SKIP|EXCLUSIVE|READWRITE|WRITEONLY|READONLY|TRUNCATE|OVERLAP|APPEND|MEDIUM|RANDOM|SHARED|FULL|HIGH|NONE|READ|SKIP|CPP|LOW|SV|C)\\b"
-        },
-        {
-          "match": "\\b(option)\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
-          "captures": {
-            "1": {
-              "name": "variable.language.option.pss"
-            },
-            "2": {
-              "name": "punctuation.accessor.pss"
-            },
-            "3": {
-              "patterns": [
-                {
-                  "match": "\\b(?:detect_overlap|auto_bin_max|per_instance|at_least|comment|weight|goal|name)\\b",
-                  "name": "support.variable.option.pss"
-                },
-                {
-                  "match": ".+",
-                  "name": "invalid.illegal.option.pss"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "match": "(::)\\s*(nbytes|nbits)\\b",
-          "captures": {
-            "1": {
-              "name": "punctuation.separator.scope-resolution.pss"
-            },
-            "2": {
-              "name": "support.variable.pss"
-            }
-          }
-        },
-        {
-          "match": "\\b(instance_id|initial|comp|prev|uid)\\b(?!\\s*\\()",
-          "captures": {
-            "1": {
-              "name": "variable.language.builtin.pss"
-            }
-          }
-        }
-      ]
-    },
     "function-call": {
       "patterns": [
         {
@@ -1374,6 +3801,64 @@
         }
       ]
     },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.class.package.pss",
+          "match": "\\b(?:addr_reg_pkg|executor_pkg|sync_pkg|std_pkg)\\b"
+        },
+        {
+          "name": "support.type.pss",
+          "match": "\\b(?:transparent_addr_region_s|transparent_addr_claim_s|transparent_addr_space_c|contiguous_addr_space_c|target_execution_unit_c|empty_executor_trait_s|alloc_access_mode_e|message_verbosity_e|sized_addr_handle_s|addr_region_base_s|addr_space_group_c|alloc_share_mode_e|empty_addr_trait_s|addr_claim_base_s|addr_space_base_c|alloc_base_mode_s|alloc_skip_mode_e|mem_access_desc_s|target_language_e|executor_claim_s|executor_group_c|executor_trait_s|executor_base_c|addr_handle_t|addr_region_s|file_handle_t|file_option_e|addr_claim_s|addr_trait_s|endianness_e|float_base_s|reg_group_c|reg_sized_c|executor_c|reg_access|reg_base_c|channel_c|float32_s|float64_s|packed_s|sizeof_s|node_s|reg_c)\\b"
+        },
+        {
+          "name": "support.constant.pss",
+          "match": "(?<![.\\w])(?:nullfilehandle|LITTLE_ENDIAN|SAME_ADDRESS|BIG_ENDIAN|nullhandle|DONT_SKIP|EXCLUSIVE|READWRITE|WRITEONLY|READONLY|TRUNCATE|OVERLAP|APPEND|MEDIUM|RANDOM|SHARED|FULL|HIGH|NONE|READ|SKIP|LOW)\\b"
+        },
+        {
+          "match": "\\b(option)\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "variable.language.option.pss"
+            },
+            "2": {
+              "name": "punctuation.accessor.pss"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "name": "support.variable.option.pss",
+                  "match": "\\b(?:detect_overlap|auto_bin_max|per_instance|at_least|comment|weight|goal|name)\\b"
+                },
+                {
+                  "name": "invalid.illegal.option.pss",
+                  "match": ".+"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(::)\\s*(nbytes|nbits)\\b",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.scope-resolution.pss"
+            },
+            "2": {
+              "name": "support.variable.pss"
+            }
+          }
+        },
+        {
+          "match": "\\b(instance_id|initial|comp|prev|uid)\\b(?!\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "variable.language.builtin.pss"
+            }
+          }
+        }
+      ]
+    },
     "scope-resolution": {
       "patterns": [
         {
@@ -1385,42 +3870,29 @@
                   "include": "#builtins"
                 },
                 {
-                  "match": ".+",
-                  "name": "entity.name.namespace.pss"
+                  "name": "entity.name.namespace.pss",
+                  "match": ".+"
                 }
               ]
             }
           }
         },
         {
-          "match": "::(?=\\s*\\*)",
-          "name": "punctuation.separator.scope-resolution.pss"
-        },
-        {
-          "match": "(?<=::)\\s*(\\*)",
+          "match": "(::)\\s*(\\*)",
           "captures": {
             "1": {
+              "name": "punctuation.separator.scope-resolution.pss"
+            },
+            "2": {
               "name": "keyword.operator.wildcard.pss"
             }
           }
         },
         {
-          "match": "::",
-          "name": "punctuation.separator.scope-resolution.pss"
+          "name": "punctuation.separator.scope-resolution.pss",
+          "match": "::"
         }
       ]
-    },
-    "user-types": {
-      "patterns": [
-        {
-          "name": "entity.name.type.user-defined.pss",
-          "match": "\\b[A-Za-z_][A-Za-z0-9_]*_(?:c|a|e|t|s)\\b"
-        }
-      ]
-    },
-    "escaped-identifier": {
-      "name": "variable.other.escaped.pss",
-      "match": "(?<![\\w\\\"])\\\\[!-~]+"
     },
     "member-init": {
       "match": "(?<![\\w)\\]])\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?==(?!=))",
@@ -1429,13 +3901,33 @@
           "name": "punctuation.accessor.pss"
         },
         "2": {
-          "name": "variable.other.property.pss"
+          "patterns": [
+            {
+              "include": "#escaped-identifier"
+            }
+          ]
         }
       }
     },
-    "constants": {
-      "name": "variable.other.constant.pss",
-      "match": "\\b[A-Z][A-Z0-9_]+\\b"
+    "property-access": {
+      "match": "(?<!\\.)(\\.)(?!\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b(?!\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.pss"
+        },
+        "2": {
+          "patterns": [
+            {
+              "name": "variable.language.builtin.pss",
+              "match": "\\b(?:instance_id|initial|comp|prev|uid)\\b"
+            }
+          ]
+        }
+      }
+    },
+    "escaped-identifier": {
+      "name": "variable.other.escaped.pss",
+      "match": "(?<![\\w\"])\\\\[!-~]+"
     },
     "operators": {
       "patterns": [
@@ -1464,16 +3956,16 @@
           "match": "==|!="
         },
         {
+          "name": "keyword.operator.bitwise.shift.pss",
+          "match": "<<|>>"
+        },
+        {
           "name": "keyword.operator.relational.pss",
           "match": "<=|>=|<|>"
         },
         {
           "name": "keyword.operator.logical.pss",
           "match": "&&|\\|\\||!"
-        },
-        {
-          "name": "keyword.operator.bitwise.shift.pss",
-          "match": "<<|>>"
         },
         {
           "name": "keyword.operator.arithmetic.pss",
@@ -1544,6 +4036,9 @@
           "include": "#compile-directive"
         },
         {
+          "include": "#iterator"
+        },
+        {
           "include": "#keywords"
         },
         {
@@ -1559,10 +4054,86 @@
           "include": "#member-init"
         },
         {
-          "include": "#user-types"
+          "include": "#property-access"
         },
         {
-          "include": "#constants"
+          "include": "#escaped-identifier"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "statements": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#annotation-usage"
+        },
+        {
+          "include": "#target-template"
+        },
+        {
+          "include": "#exec-file"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#compile-directive"
+        },
+        {
+          "include": "#declaration-statement"
+        },
+        {
+          "include": "#typedef"
+        },
+        {
+          "include": "#enum-declaration"
+        },
+        {
+          "include": "#type-declaration"
+        },
+        {
+          "include": "#declarations"
+        },
+        {
+          "include": "#function-declaration"
+        },
+        {
+          "include": "#variable-declarations"
+        },
+        {
+          "include": "#labels"
+        },
+        {
+          "include": "#iterator"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#function-call"
+        },
+        {
+          "include": "#builtins"
+        },
+        {
+          "include": "#scope-resolution"
+        },
+        {
+          "include": "#member-init"
+        },
+        {
+          "include": "#property-access"
         },
         {
           "include": "#escaped-identifier"

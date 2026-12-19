@@ -13,11 +13,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Triple-quoted string special elements: mustache `{{expr}}`, control-flow directives `{% ... %}` / `{%%}`, and embedded comments `{# ... #}` / `{#}`.
 - Embedded C, C++, and SystemVerilog highlighting in target-template exec blocks and functions (`C`, `DPI_C`, `CPP`, `SV`).
 - Highlighting for the core library (Annex C) functions, types, and constants, collection/string methods, coverage `option.*` names, format specifiers, and escaped identifiers.
+- Type names are scoped where the syntax makes them certain: declared and referenced types in declarations (`my_t a, b;`, `input buf_s in1;`), typedef names, template parameters, super types (`: base_c`), covergroup instance types and `exec` block tags. Variable, parameter, field, enum-member and constant names are deliberately left unscoped: TextMate cannot tell what a name refers to, so their colouring is left to the language server's semantic tokens.
+- Template arguments in declarations (`list<list<int>>`, `my_t<8, bit> x`) are highlighted as template brackets instead of comparisons.
+- Doxygen doc comments (`/** */`, `/*! */`, `/*****` banners, `///`, `//!`, `///<`): commands, `@param` names and directions, a bold brief (`@brief` or the first sentence), Markdown (bold, italic, strikethrough, inline code, headings, lists, quotes, links, HTML tags), fenced code and `@code` blocks highlighted as PSS/C/C++/SV, and parameter hints (`@default`, `@range` such as `1-20` or `[8..64]`, `@min`, `@max`) in any order after a `@param`/`\param`.
+- Markdown files: ```` ```c ```` and ```` ```sv ```` fenced blocks are now highlighted along with ```` ```pss ```` (the injection grammar is generated with the main grammar).
+- `exec file` blocks embed C, C++ or SystemVerilog when the file name ends in a matching extension; target templates in any other language (`exec body ASM = """..."""`) keep mustache/directive highlighting.
 
 ### Fixed
 
 - Pressing Enter in block comments: no more stray indentation after `/**` (it only splits around an auto-closed ` */`), blank ` *` lines keep their asterisk, and the line after ` */` lines up with the comment again. Comment lines no longer affect auto-indentation of the code around them.
 - `'` and `` ` `` are no longer auto-closed in code (`'` only appears in based literals like `4'hF`).
+- Mustache expressions, directives and embedded comments are now highlighted inside C/C++/SV comments, strings and blocks of a target template (e.g. `//{{opmode}}`).
+- Unbalanced braces in a target template (e.g. a C `{` opened in one `{% if %}` branch) no longer leak the embedded language past the closing `"""`.
+- Unclosed `{{`, `{%` or `{#` no longer run past the end of the triple-quoted string.
+- `<<` / `>>` were tokenized as two relational operators.
+- `C` used as an action or type name (`do C;`) is no longer coloured as a target language.
+- Symbol declarations (`symbol s (int n) { ... }`) now use the function-name scope, matching their call sites (`s(3);`).
+- Parenthesized expressions inside template parameter defaults (`bool b = (w > 10)`) no longer close the parameter list.
 
 ### Changed
 
@@ -29,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `init` is no longer highlighted as a keyword (not reserved in PSS 3.1).
 - Template `<...>` region that mis-highlighted `<` / `>` comparisons.
+- Naming-convention guesses: identifiers ending in `_c`, `_s`, `_e`, `_t` or `_a` are no longer coloured as types, and `ALL_CAPS` identifiers are no longer coloured as constants. Types are scoped only where the syntax identifies them; constants are left to semantic tokens.
 
 ## [1.4.2] - 2025-05-14
 

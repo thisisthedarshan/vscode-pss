@@ -67,7 +67,9 @@
         "embeddedLanguages": {
           "meta.embedded.block.c": "c",
           "meta.embedded.block.cpp": "cpp",
-          "meta.embedded.block.sv": "systemverilog"
+          "meta.embedded.block.sv": "systemverilog",
+          "meta.embedded.expression.mustache": "pss",
+          "meta.embedded.directive": "pss"
         }
       },
       {
@@ -75,7 +77,12 @@
         "path": "syntaxes/pss.markdownHighlighting.json",
         "injectTo": [
           "text.html.markdown"
-        ]
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.pss": "pss",
+          "meta.embedded.block.c": "c",
+          "meta.embedded.block.sv": "systemverilog"
+        }
       }
     ],
     "commands": [
