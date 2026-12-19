@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Snippets for most PSS 3.1 constructs (103 in all): object kinds (`stream`, `state`, `resource`, `monitor`, `enum`, `typedef`, `symbol`), pools and binds, overrides, flow and resource references, collection fields, constraints (`dist`, `unique`, `forall`, `soft`, `default`, implication), activity statements (`do`/`do with`, `parallel` with join specs, `schedule`, weighted `select`, `repeat`, `foreach`, `match`, `replicate`, `atomic`), monitor statements (`concat`, `overlap`, `eventually`, `cover`), covergroups, every exec kind plus target-template and `{% %}` directive snippets, functions (`pure`, `import`, `target`, `export action`), `compile if/has/assert`, `message()`, and Doxygen comments. Two file templates (`pss package file`, `pss top file`) are offered by "Snippets: Fill File with Snippet".
 - Syntax highlighting updated to the PSS 3.1 LRM: new keywords (`annotation`, `array`, `as`, `bins`, `bool`, `mutable`, `numeric`, `overlap`, `soft`), annotations (`@doc`, `@code_doc`, user annotations), `compile if/has/assert`, and the `sync_pkg` library.
 - Triple-quoted string special elements: mustache `{{expr}}`, control-flow directives `{% ... %}` / `{%%}`, and embedded comments `{# ... #}` / `{#}`.
 - Embedded C, C++, and SystemVerilog highlighting in target-template exec blocks and functions (`C`, `DPI_C`, `CPP`, `SV`).
@@ -22,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The `extend` snippet offered the literal text `|component,action|` instead of a choice; it now offers every extendable type.
+- The `exec init` snippet (not an exec kind in PSS 3.1) is replaced by `exec init_up` and `exec init_down`, and the missing `pre_body`, `run_start`, `run_end` kinds are added.
 - Pressing Enter in block comments: no more stray indentation after `/**` (it only splits around an auto-closed ` */`), blank ` *` lines keep their asterisk, and the line after ` */` lines up with the comment again. Comment lines no longer affect auto-indentation of the code around them.
 - `'` and `` ` `` are no longer auto-closed in code (`'` only appears in based literals like `4'hF`).
 - Mustache expressions, directives and embedded comments are now highlighted inside C/C++/SV comments, strings and blocks of a target template (e.g. `//{{opmode}}`).

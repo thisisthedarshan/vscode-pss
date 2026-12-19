@@ -1,9 +1,73 @@
 {
+  "file: package": {
+    "prefix": "pss package file",
+    "description": "File template: a package with an import, a component and an action",
+    "body": [
+      "package ${1:my}_pkg {",
+      "\timport std_pkg::*;",
+      "",
+      "\tcomponent ${2:my}_c {",
+      "\t\taction ${3:my}_a {",
+      "\t\t\t$0",
+      "\t\t} /* ${3:my}_a */",
+      "\t} /* ${2:my}_c */",
+      "} /* ${1:my}_pkg */"
+    ],
+    "isFileTemplate": true
+  },
+  "file: pss_top": {
+    "prefix": "pss top file",
+    "description": "File template: the root component pss_top with a test action",
+    "body": [
+      "import std_pkg::*;",
+      "",
+      "component pss_top {",
+      "\taction ${1:test}_a {",
+      "\t\tactivity {",
+      "\t\t\t$0",
+      "\t\t}",
+      "\t} /* ${1:test}_a */",
+      "} /* pss_top */"
+    ],
+    "isFileTemplate": true
+  },
+  "package": {
+    "prefix": "package",
+    "description": "Declare a package",
+    "body": [
+      "package ${1:my}_pkg {",
+      "\t$2",
+      "} /* ${1:my}_pkg */"
+    ]
+  },
+  "import": {
+    "prefix": "import",
+    "description": "Import a package",
+    "body": [
+      "import $1_pkg::${2:*};"
+    ]
+  },
+  "import library": {
+    "prefix": "import std",
+    "description": "Import a PSS core library package (Annex C)",
+    "body": [
+      "import ${1|std_pkg,executor_pkg,addr_reg_pkg,sync_pkg|}::*;"
+    ]
+  },
   "component": {
     "prefix": "component",
     "description": "Declare a component",
     "body": [
       "component ${1:my_comp}_c {",
+      "\t$2",
+      "} /* ${1:my_comp}_c */"
+    ]
+  },
+  "pure component": {
+    "prefix": "pure component",
+    "description": "Declare a pure component (no per-instance state)",
+    "body": [
+      "pure component ${1:my_comp}_c {",
       "\t$2",
       "} /* ${1:my_comp}_c */"
     ]
@@ -17,22 +81,24 @@
       "} /* ${1:my_action}_a */"
     ]
   },
-  "activity": {
-    "prefix": "activity",
-    "description": "Declare an activity",
+  "abstract action": {
+    "prefix": "abstract action",
+    "description": "Declare an abstract action (a base that is never traversed itself)",
     "body": [
-      "activity {",
+      "abstract action ${1:my_action}_a {",
       "\t$2",
-      "}"
+      "} /* ${1:my_action}_a */"
     ]
   },
-  "package": {
-    "prefix": "package",
-    "description": "Declare a package",
+  "compound action": {
+    "prefix": "action compound",
+    "description": "Declare an action with an activity",
     "body": [
-      "package ${1:my}_pkg {",
-      "\t$2",
-      "} /* ${1:my}_pkg */"
+      "action ${1:my_action}_a {",
+      "\tactivity {",
+      "\t\t$2",
+      "\t}",
+      "} /* ${1:my_action}_a */"
     ]
   },
   "struct": {
@@ -44,49 +110,622 @@
       "} /* ${1:my}_s */"
     ]
   },
-  "exec post_solve": {
-    "prefix": "exec post_solve",
-    "description": "Declare an exec post-solve block",
+  "buffer": {
+    "prefix": "buffer",
+    "description": "Declare a buffer flow object",
     "body": [
-      "exec post_solve {",
+      "buffer $1_buf {",
+      "\t$2",
+      "}  /* $1_buf */"
+    ]
+  },
+  "stream": {
+    "prefix": "stream",
+    "description": "Declare a stream flow object",
+    "body": [
+      "stream ${1:my}_str {",
+      "\t$2",
+      "} /* ${1:my}_str */"
+    ]
+  },
+  "state": {
+    "prefix": "state",
+    "description": "Declare a state flow object",
+    "body": [
+      "state ${1:my}_st {",
+      "\t$2",
+      "} /* ${1:my}_st */"
+    ]
+  },
+  "resource": {
+    "prefix": "resource",
+    "description": "Declare a resource object",
+    "body": [
+      "resource ${1:my}_r {",
+      "\t$2",
+      "} /* ${1:my}_r */"
+    ]
+  },
+  "enum": {
+    "prefix": "enum",
+    "description": "Declare an enum",
+    "body": [
+      "enum ${1:my}_e {",
+      "\t${2:A}, ${3:B}",
+      "}"
+    ]
+  },
+  "typedef": {
+    "prefix": "typedef",
+    "description": "Declare a type alias",
+    "body": [
+      "typedef ${1:bit[8]} ${2:my}_t;"
+    ]
+  },
+  "extend": {
+    "prefix": "extend",
+    "description": "Extend a type with more fields, constraints or behaviour",
+    "body": [
+      "extend ${1|action,component,struct,enum,buffer,stream,state,resource|} $2 {",
+      "\t$3",
+      "} /* $2 */"
+    ]
+  },
+  "monitor": {
+    "prefix": "monitor",
+    "description": "Declare a monitor (behavioral coverage)",
+    "body": [
+      "monitor ${1:my}_m {",
+      "\tactivity {",
+      "\t\t$2",
+      "\t}",
+      "} /* ${1:my}_m */"
+    ]
+  },
+  "symbol": {
+    "prefix": "symbol",
+    "description": "Activity: declare a reusable, parameterized activity fragment",
+    "body": [
+      "symbol ${1:name}(${2:int n}) {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "pool": {
+    "prefix": "pool",
+    "description": "Component: declare a pool of flow or resource objects",
+    "body": [
+      "pool ${1:my_buf} ${2:my}_pool;"
+    ]
+  },
+  "pool sized": {
+    "prefix": "pool sized",
+    "description": "Component: declare a pool with a fixed number of resources",
+    "body": [
+      "pool [${1:4}] ${2:my_r} ${3:my}_pool;"
+    ]
+  },
+  "pool bind": {
+    "prefix": "pool bind",
+    "description": "Component: declare a pool and bind it to every action in the component",
+    "body": [
+      "pool ${1:my_buf} ${2:my}_pool;",
+      "bind ${2:my}_pool *;"
+    ]
+  },
+  "bind": {
+    "prefix": "bind",
+    "description": "Bind a pool to object references, or (in an activity) connect action outputs to inputs",
+    "body": [
+      "bind ${1:a.out} ${2:b.in};"
+    ]
+  },
+  "override type": {
+    "prefix": "override type",
+    "description": "Component: replace a type with a derived type",
+    "body": [
+      "override {",
+      "\ttype ${1:base}_a with ${2:derived}_a;",
+      "}"
+    ]
+  },
+  "override instance": {
+    "prefix": "override instance",
+    "description": "Component: replace the type of one instance",
+    "body": [
+      "override {",
+      "\tinstance ${1:path} with ${2:derived}_a;",
+      "}"
+    ]
+  },
+  "input": {
+    "prefix": "input",
+    "description": "Action: input flow-object reference",
+    "body": [
+      "input ${1:my}_buf ${2:in};"
+    ]
+  },
+  "output": {
+    "prefix": "output",
+    "description": "Action: output flow-object reference",
+    "body": [
+      "output ${1:my}_buf ${2:out};"
+    ]
+  },
+  "lock": {
+    "prefix": "lock",
+    "description": "Action: claim a resource exclusively",
+    "body": [
+      "lock ${1:my}_r ${2:res};"
+    ]
+  },
+  "share": {
+    "prefix": "share",
+    "description": "Action: claim a resource non-exclusively",
+    "body": [
+      "share ${1:my}_r ${2:res};"
+    ]
+  },
+  "rand": {
+    "prefix": "rand",
+    "description": "Random field",
+    "body": [
+      "rand ${1:bit[8]} ${2:name};"
+    ]
+  },
+  "rand in": {
+    "prefix": "rand in",
+    "description": "Random field with a domain",
+    "body": [
+      "rand ${1:int} in [${2:0..15}] ${3:name};"
+    ]
+  },
+  "static const": {
+    "prefix": "static const",
+    "description": "Static constant",
+    "body": [
+      "static const ${1:int} ${2:NAME} = ${3:0};"
+    ]
+  },
+  "list": {
+    "prefix": "list",
+    "description": "List field",
+    "body": [
+      "list<${1:int}> ${2:name};"
+    ]
+  },
+  "array": {
+    "prefix": "array",
+    "description": "Fixed-size array field",
+    "body": [
+      "array<${1:int}, ${2:4}> ${3:name};"
+    ]
+  },
+  "map": {
+    "prefix": "map",
+    "description": "Map field",
+    "body": [
+      "map<${1:string}, ${2:int}> ${3:name};"
+    ]
+  },
+  "set": {
+    "prefix": "set",
+    "description": "Set field",
+    "body": [
+      "set<${1:int}> ${2:name};"
+    ]
+  },
+  "constraint": {
+    "prefix": "constraint",
+    "description": "Declare a named constraint block",
+    "body": [
+      "constraint ${1:name}_c {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "constraint anonymous": {
+    "prefix": "constraint {",
+    "description": "Declare an unnamed constraint block",
+    "body": [
+      "constraint {",
       "\t$1",
       "}"
     ]
   },
+  "dynamic constraint": {
+    "prefix": "dynamic constraint",
+    "description": "Declare a constraint that applies only where it is referenced",
+    "body": [
+      "dynamic constraint ${1:name}_c {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "implies": {
+    "prefix": "implies",
+    "description": "Constraint: implication",
+    "body": [
+      "${1:cond} -> {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "forall": {
+    "prefix": "forall",
+    "description": "Constraint: apply to every instance of a type",
+    "body": [
+      "forall (${1:it}: ${2:type}) {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "unique": {
+    "prefix": "unique",
+    "description": "Constraint: all listed values differ",
+    "body": [
+      "unique {${1:a}, ${2:b}};"
+    ]
+  },
+  "dist": {
+    "prefix": "dist",
+    "description": "Constraint: weighted value distribution",
+    "body": [
+      "dist ${1:x} in [${2:0..3} := ${3:50}, ${4:4..7} := ${5:50}];"
+    ]
+  },
+  "soft": {
+    "prefix": "soft",
+    "description": "Constraint: soft (overridable) constraint",
+    "body": [
+      "soft ${1:x} == ${2:0};"
+    ]
+  },
+  "default value": {
+    "prefix": "default",
+    "description": "Constraint: default value for a field",
+    "body": [
+      "default ${1:x} == ${2:0};"
+    ]
+  },
+  "activity": {
+    "prefix": "activity",
+    "description": "Declare an activity",
+    "body": [
+      "activity {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "do": {
+    "prefix": "do",
+    "description": "Activity: traverse an anonymous action",
+    "body": [
+      "do ${1:my}_a;"
+    ]
+  },
+  "do with": {
+    "prefix": "do with",
+    "description": "Activity: traverse an action with inline constraints",
+    "body": [
+      "do ${1:my}_a with {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "sequence": {
+    "prefix": "sequence",
+    "description": "Activity: run statements in order",
+    "body": [
+      "sequence {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "parallel": {
+    "prefix": "parallel",
+    "description": "Activity: run branches concurrently",
+    "body": [
+      "parallel {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "parallel join": {
+    "prefix": "parallel join",
+    "description": "Activity: run branches concurrently with a join specification",
+    "body": [
+      "parallel ${1|join_none,join_first (1),join_select (1),join_branch (L1)|} {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "schedule": {
+    "prefix": "schedule",
+    "description": "Activity: let the tool order or overlap the statements",
+    "body": [
+      "schedule {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "select": {
+    "prefix": "select",
+    "description": "Activity: pick one of the branches",
+    "body": [
+      "select {",
+      "\t${1:do A_a;}",
+      "\t${2:do B_a;}",
+      "}"
+    ]
+  },
+  "select weighted": {
+    "prefix": "select weighted",
+    "description": "Activity: pick one branch, with guards and weights",
+    "body": [
+      "select {",
+      "\t(${1:cond}) [${2:50}]: ${3:do A_a;}",
+      "\t[${4:50}]: ${5:do B_a;}",
+      "}"
+    ]
+  },
+  "repeat": {
+    "prefix": "repeat",
+    "description": "Activity or procedural: repeat a fixed number of times",
+    "body": [
+      "repeat (${1:i}: ${2:4}) {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "repeat while": {
+    "prefix": "repeat while",
+    "description": "Activity or procedural: repeat until a condition fails (checked after each pass)",
+    "body": [
+      "repeat {",
+      "\t$2",
+      "} while (${1:cond});"
+    ]
+  },
+  "foreach": {
+    "prefix": "foreach",
+    "description": "Activity, constraint or procedural: iterate over a collection",
+    "body": [
+      "foreach (${1:item}: ${2:collection}) {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "foreach index": {
+    "prefix": "foreach index",
+    "description": "Iterate over a collection with an index",
+    "body": [
+      "foreach (${1:item}: ${2:collection}[${3:i}]) {",
+      "\t$4",
+      "}"
+    ]
+  },
+  "if": {
+    "prefix": "if",
+    "description": "If statement",
+    "body": [
+      "if (${1:cond}) {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "if else": {
+    "prefix": "if else",
+    "description": "If-else statement",
+    "body": [
+      "if (${1:cond}) {",
+      "\t$2",
+      "} else {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "match": {
+    "prefix": "match",
+    "description": "Activity or procedural: choose a branch by value",
+    "body": [
+      "match (${1:expr}) {",
+      "\t[${2:0..3}]: ${3:do A_a;}",
+      "\tdefault: ${4:do B_a;}",
+      "}"
+    ]
+  },
+  "replicate": {
+    "prefix": "replicate",
+    "description": "Activity: replicate a statement N times",
+    "body": [
+      "replicate (${1:i}: ${2:4}) {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "atomic": {
+    "prefix": "atomic",
+    "description": "Activity: an uninterrupted block",
+    "body": [
+      "atomic {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "concat": {
+    "prefix": "concat",
+    "description": "Monitor activity: statements happen in sequence",
+    "body": [
+      "concat {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "overlap": {
+    "prefix": "overlap",
+    "description": "Monitor activity: statements overlap in time",
+    "body": [
+      "overlap {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "eventually": {
+    "prefix": "eventually",
+    "description": "Monitor activity: a statement happens at some later point",
+    "body": [
+      "eventually ${1:do A_a};"
+    ]
+  },
+  "cover": {
+    "prefix": "cover",
+    "description": "Behavioral coverage of a monitor",
+    "body": [
+      "cover ${1:my}_m;"
+    ]
+  },
+  "cover block": {
+    "prefix": "cover {",
+    "description": "Inline behavioral coverage",
+    "body": [
+      "cover {",
+      "\tactivity {",
+      "\t\t$1",
+      "\t}",
+      "}"
+    ]
+  },
+  "covergroup": {
+    "prefix": "covergroup",
+    "description": "Declare a covergroup type",
+    "body": [
+      "covergroup ${1:my}_cg(${2:int} ${3:val}) {",
+      "\t${4:cp}: coverpoint ${3:val} {",
+      "\t\tbins ${5:low} = [${6:0..7}];",
+      "\t\tbins ${7:high} = [${8:8..15}];",
+      "\t}",
+      "}"
+    ]
+  },
+  "covergroup inline": {
+    "prefix": "covergroup inline",
+    "description": "Declare an inline covergroup instance",
+    "body": [
+      "covergroup {",
+      "\t${2:cp}: coverpoint ${3:field};",
+      "} ${1:my}_cov;"
+    ]
+  },
+  "coverpoint": {
+    "prefix": "coverpoint",
+    "description": "Covergroup: coverpoint with bins",
+    "body": [
+      "${1:cp}: coverpoint ${2:expr} {",
+      "\tbins ${3:b}[] = [${4:0..15}];",
+      "}"
+    ]
+  },
+  "cross": {
+    "prefix": "cross",
+    "description": "Covergroup: cross of coverpoints",
+    "body": [
+      "${1:cr}: cross ${2:cp1}, ${3:cp2};"
+    ]
+  },
+  "bins": {
+    "prefix": "bins",
+    "description": "Coverpoint: bins",
+    "body": [
+      "${1|bins,ignore_bins,illegal_bins|} ${2:name} = [${3:0..3}];"
+    ]
+  },
+  "option": {
+    "prefix": "option",
+    "description": "Covergroup option",
+    "body": [
+      "option.${1|weight,goal,comment,at_least,auto_bin_max,per_instance,detect_overlap|} = ${2:1};"
+    ]
+  },
   "exec pre_solve": {
     "prefix": "exec pre_solve",
-    "description": "Declare an exec pre-solve block",
+    "description": "Declare an exec pre_solve block (runs before randomization)",
     "body": [
       "exec pre_solve {",
       "\t$1",
       "}"
     ]
   },
-  "exec init": {
-    "prefix": "exec init",
-    "description": "Declare an exec init block",
+  "exec post_solve": {
+    "prefix": "exec post_solve",
+    "description": "Declare an exec post_solve block (runs after randomization)",
     "body": [
-      "exec init {",
+      "exec post_solve {",
       "\t$1",
       "}"
     ]
   },
-  "exec init_down": {
-    "prefix": "exec init_down",
-    "description": "Declare an exec init_down block",
+  "exec pre_body": {
+    "prefix": "exec pre_body",
+    "description": "Declare an exec pre_body block (runs before the body runs)",
     "body": [
-      "exec init_down {",
+      "exec pre_body {",
       "\t$1",
       "}"
     ]
   },
   "exec body": {
     "prefix": "exec body",
-    "description": "Declare an exec body block",
+    "description": "Declare an exec body block (runs the action body)",
     "body": [
       "exec body {",
       "\t$1",
       "}"
+    ]
+  },
+  "exec run_start": {
+    "prefix": "exec run_start",
+    "description": "Declare an exec run_start block (runs at the start of the test run)",
+    "body": [
+      "exec run_start {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "exec run_end": {
+    "prefix": "exec run_end",
+    "description": "Declare an exec run_end block (runs at the end of the test run)",
+    "body": [
+      "exec run_end {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "exec init_down": {
+    "prefix": "exec init_down",
+    "description": "Declare an exec init_down block (runs at initialization, parents before children)",
+    "body": [
+      "exec init_down {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "exec init_up": {
+    "prefix": "exec init_up",
+    "description": "Declare an exec init_up block (runs at initialization, children before parents)",
+    "body": [
+      "exec init_up {",
+      "\t$1",
+      "}"
+    ]
+  },
+  "exec target": {
+    "prefix": "exec target",
+    "description": "Declare a target-template exec block (C, C++, SV or DPI-C code)",
+    "body": [
+      "exec ${1|body,header,declaration,run_start,run_end,init_down,init_up|} ${2|C,CPP,SV,DPI_C|} = \"\"\"",
+      "\t$0",
+      "\"\"\";"
     ]
   },
   "exec file": {
@@ -98,38 +737,160 @@
       "\"\"\";"
     ]
   },
-  "extend": {
-    "prefix": "extend",
-    "description": "Declare an extension of an object",
+  "template expression": {
+    "prefix": "{{",
+    "description": "Target template: mustache expression",
     "body": [
-      "extend ${1:|component,action|} $2 {",
-      "\t$3",
-      "} /* ${1:|component,action|} */"
+      "{{${1:expr}}}"
     ]
   },
-  "import": {
-    "prefix": "import",
-    "description": "Import a package",
+  "template if": {
+    "prefix": "{% if",
+    "description": "Target template: conditional block",
     "body": [
-      "import $1_pkg::${2:*};"
+      "{% if (${1:cond}) %}",
+      "$2",
+      "{% else %}",
+      "$3",
+      "{%%}"
     ]
   },
-  "select": {
-    "prefix": "select",
-    "description": "Select between activities",
+  "template foreach": {
+    "prefix": "{% foreach",
+    "description": "Target template: loop over a collection",
     "body": [
-      "select {",
-      "\t$1",
+      "{% foreach (${1:item}: ${2:collection}) %}",
+      "$3",
+      "{%%}"
+    ]
+  },
+  "template repeat": {
+    "prefix": "{% repeat",
+    "description": "Target template: repeat a block N times",
+    "body": [
+      "{% repeat (${1:i}: ${2:4}) %}",
+      "$3",
+      "{%%}"
+    ]
+  },
+  "function": {
+    "prefix": "function",
+    "description": "Declare a function with a body",
+    "body": [
+      "function ${1:void} ${2:name}(${3:int a}) {",
+      "\t$4",
       "}"
     ]
   },
-  "buffer": {
-    "prefix": "buffer",
-    "description": "Define a buffer",
+  "function prototype": {
+    "prefix": "function prototype",
+    "description": "Declare a function prototype",
     "body": [
-      "buffer $1_buf {",
+      "function ${1:void} ${2:name}(${3:int a});"
+    ]
+  },
+  "pure function": {
+    "prefix": "pure function",
+    "description": "Declare a pure function (no side effects)",
+    "body": [
+      "pure function ${1:int} ${2:name}(${3:int a}) {",
+      "\treturn ${4:a};",
+      "}"
+    ]
+  },
+  "import function": {
+    "prefix": "import function",
+    "description": "Import a foreign function (implemented in the target or solver)",
+    "body": [
+      "import ${1|target,solve|} ${2|C,CPP,SV|} function ${3:void} ${4:name}(${5:int a});"
+    ]
+  },
+  "target function": {
+    "prefix": "target function",
+    "description": "Declare a target-template function",
+    "body": [
+      "target ${1|C,CPP,SV|} function ${2:void} ${3:name}(${4:int a}) = \"\"\"",
+      "\t$0",
+      "\"\"\";"
+    ]
+  },
+  "export action": {
+    "prefix": "export action",
+    "description": "Export an action so foreign code can call it",
+    "body": [
+      "export ${1|target,solve|} ${2:my}_a(${3:int a});"
+    ]
+  },
+  "while": {
+    "prefix": "while",
+    "description": "Procedural: while loop",
+    "body": [
+      "while (${1:cond}) {",
       "\t$2",
-      "}  /* $1_buf */"
+      "}"
+    ]
+  },
+  "message": {
+    "prefix": "message",
+    "description": "Procedural: print a message with a verbosity (std_pkg)",
+    "body": [
+      "message(${1|LOW,MEDIUM,HIGH,FULL,NONE|}, \"${2:%d}\", ${3:value});"
+    ]
+  },
+  "compile if": {
+    "prefix": "compile if",
+    "description": "Conditional compilation",
+    "body": [
+      "compile if (${1:cond}) {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "compile if else": {
+    "prefix": "compile if else",
+    "description": "Conditional compilation with an else branch",
+    "body": [
+      "compile if (${1:cond}) {",
+      "\t$2",
+      "} else {",
+      "\t$3",
+      "}"
+    ]
+  },
+  "compile has": {
+    "prefix": "compile has",
+    "description": "Compile only if a type or field exists",
+    "body": [
+      "compile if (compile has(${1:path})) {",
+      "\t$2",
+      "}"
+    ]
+  },
+  "compile assert": {
+    "prefix": "compile assert",
+    "description": "Compile-time assertion",
+    "body": [
+      "compile assert(${1:cond}, \"${2:message}\");"
+    ]
+  },
+  "doc comment": {
+    "prefix": "/**",
+    "description": "Doxygen comment for a declaration",
+    "body": [
+      "/**",
+      " * ${1:Brief description.}",
+      " *",
+      " * @param ${2:name} ${3:description}",
+      " */"
+    ]
+  },
+  "doc param": {
+    "prefix": "@param",
+    "description": "Doxygen parameter with a default and range",
+    "body": [
+      "@param ${1:name} ${2:description}",
+      "* @default ${3:0}",
+      "* @range ${4:0..15}"
     ]
   }
 }
