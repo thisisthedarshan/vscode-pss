@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Snippets for most PSS 3.1 constructs (103 in all): object kinds (`stream`, `state`, `resource`, `monitor`, `enum`, `typedef`, `symbol`), pools and binds, overrides, flow and resource references, collection fields, constraints (`dist`, `unique`, `forall`, `soft`, `default`, implication), activity statements (`do`/`do with`, `parallel` with join specs, `schedule`, weighted `select`, `repeat`, `foreach`, `match`, `replicate`, `atomic`), monitor statements (`concat`, `overlap`, `eventually`, `cover`), covergroups, every exec kind plus target-template and `{% %}` directive snippets, functions (`pure`, `import`, `target`, `export action`), `compile if/has/assert`, `message()`, and Doxygen comments. Two file templates (`pss package file`, `pss top file`) are offered by "Snippets: Fill File with Snippet".
+- `{%` auto-closes with `%}` in target templates.
 - Syntax highlighting updated to the PSS 3.1 LRM: new keywords (`annotation`, `array`, `as`, `bins`, `bool`, `mutable`, `numeric`, `overlap`, `soft`), annotations (`@doc`, `@code_doc`, user annotations), `compile if/has/assert`, and the `sync_pkg` library.
 - Triple-quoted string special elements: mustache `{{expr}}`, control-flow directives `{% ... %}` / `{%%}`, and embedded comments `{# ... #}` / `{#}`.
 - Embedded C, C++, and SystemVerilog highlighting in target-template exec blocks and functions (`C`, `DPI_C`, `CPP`, `SV`).

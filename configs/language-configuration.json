@@ -17,6 +17,9 @@
     { "open": "[", "close": "]" },
     { "open": "(", "close": ")" },
     { "open": "\"\"\"", "close": "\"\"\"", "notIn": ["string", "comment"] },
+    // target-template directive: `{%|%}`; typing `%` then `}` overtypes the close, so `{%%}` still works.
+    // `{{` needs no pair (typing `{` twice nests the `{}` pair), and `{#` is left out so `{#}` stays typeable.
+    { "open": "{%", "close": "%}", "notIn": ["comment"] },
     { "open": "\"", "close": "\"", "notIn": ["string"] },
     { "open": "/**", "close": " */", "notIn": ["string"] },
     { "open": "/*!", "close": " */", "notIn": ["string"] }
