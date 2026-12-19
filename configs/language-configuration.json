@@ -3,136 +3,102 @@
 {
   "comments": {
     "lineComment": "//",
-    "blockComment": [
-      "/*",
-      "*/"
-    ]
+    "blockComment": ["/*", "*/"]
   },
   "brackets": [
-    [
-      "{",
-      "}"
-    ],
-    [
-      "[",
-      "]"
-    ],
-    [
-      "(",
-      ")"
-    ]
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
   ],
+  // `'` is not a delimiter in PSS (it only appears in based literals such as 4'hF), and backticks only
+  // appear in doc-comment Markdown, so neither is auto-closed in code.
   "autoClosingPairs": [
-    {
-      "open": "{",
-      "close": "}"
-    },
-    {
-      "open": "[",
-      "close": "]"
-    },
-    {
-      "open": "(",
-      "close": ")"
-    },
-    {
-      "open": "'",
-      "close": "'",
-      "notIn": [
-        "string",
-        "comment"
-      ]
-    },
-    {
-      "open": "\"\"\"",
-      "close": "\"\"\""
-    },
-    {
-      "open": "\"",
-      "close": "\"",
-      "notIn": [
-        "string"
-      ]
-    },
-    {
-      "open": "`",
-      "close": "`",
-      "notIn": [
-        "string",
-        "comment"
-      ]
-    },
-    {
-      "open": "/*",
-      "close": " */",
-      "notIn": [
-        "string"
-      ]
-    }
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"\"\"", "close": "\"\"\"", "notIn": ["string", "comment"] },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "/**", "close": " */", "notIn": ["string"] },
+    { "open": "/*!", "close": " */", "notIn": ["string"] }
   ],
   "autoCloseBefore": ";:.,=}])` \n\t",
   "surroundingPairs": [
-    [
-      "{",
-      "}"
-    ],
-    [
-      "[",
-      "]"
-    ],
-    [
-      "(",
-      ")"
-    ],
-    [
-      "'",
-      "'"
-    ],
-    [
-      "\"",
-      "\""
-    ],
-    [
-      "\"\"\"",
-      "\"\"\""
-    ],
-    [
-      "`",
-      "`"
-    ]
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""],
+    ["`", "`"]
   ],
-  "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)|(\\.\\w+)",
+  // Words: floats (1.5e3), based literals (8'hFF, 'sd3), escaped identifiers (\my+id), then plain identifiers.
+  "wordPattern": "(-?\\d*\\.\\d\\w*)|(\\d*'[sS]?[bBoOdDhH][0-9a-fA-F_]+)|(\\\\[!-~]+)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)",
   "indentationRules": {
     "increaseIndentPattern": "^((?!\\/\\/|.*?\\/\\*.*\\*\\/\\s*$).)*(\\{[^}\"'`]*|\\([^)\"'`]*|\\[[^\\]\"'`]*)$",
-    "decreaseIndentPattern": "^((?!.*?\\/\\*).*\\*/)?\\s*[\\)\\}\\]].*$"
+    "decreaseIndentPattern": "^((?!.*?\\/\\*).*\\*/)?\\s*[\\)\\}\\]].*$",
+    // Single-statement bodies: `if (c)`, `else`, `while (c)`, `foreach (x : l)`, `repeat (n)` on a line of their own
+    "indentNextLinePattern": "^((.*[^\\w]+|\\s*)((if|while|for|foreach|repeat)\\s*\\(.*\\)\\s*|else\\s*))$",
+    // Lines inside a block comment (` * text`, ` */`) never change the indentation of the code around them
+    "unIndentedLinePattern": "^(\\t|[ ])*[ ]\\*[^/]*\\*/\\s*$|^(\\t|[ ])*[ ]\\*/\\s*$|^(\\t|[ ])*\\*([ ]([^\\*]|\\*(?!/))*)?$"
+  },
+  "folding": {
+    "markers": {
+      "start": "^\\s*//\\s*#?region\\b",
+      "end": "^\\s*//\\s*#?endregion\\b"
+    }
   },
   "onEnterRules": [
+    // `/** | */`  (also /*, /*!, /*****): open the comment body, ` */` moves to its own line
     {
-      "beforeText": "^\\s*/\\*\\*(?!.*\\*/).*$",
-      "action": {
-        "indent": "indentOutdent",
-        "appendText": " * "
-      }
+      "beforeText": { "pattern": "^\\s*/\\*(?!/)([^\\*]|\\*(?!/))*$" },
+      "afterText": { "pattern": "^\\s*\\*/$" },
+      "action": { "indent": "indentOutdent", "appendText": " * " }
+    },
+    // `/** text|`  (no closer on the line): continue with ` * ` aligned under the first `*`
+    {
+      "beforeText": { "pattern": "^\\s*/\\*(?!/)([^\\*]|\\*(?!/))*$" },
+      "action": { "indent": "none", "appendText": " * " }
+    },
+    // ` * text|` or a blank ` *|` inside a block comment: continue with `* ` (the leading space is kept by indent)
+    {
+      "beforeText": { "pattern": "^(\\t|[ ])*\\*([ ]([^\\*]|\\*(?!/))*)?$" },
+      "previousLineText": { "pattern": "(?=^(\\s*(/\\*|\\*)).*)(?=(?!(\\s*\\*/)))" },
+      "action": { "indent": "none", "appendText": "* " }
+    },
+    // ` */|`: back to the comment's own column (drop the 1-space decoration indent)
+    {
+      "beforeText": { "pattern": "^(\\t|[ ])*[ ]\\*/\\s*$" },
+      "action": { "indent": "none", "removeText": 1 }
+    },
+    // ` *-----*/|` (banner closer)
+    {
+      "beforeText": { "pattern": "^(\\t|[ ])*[ ]\\*[^/]*\\*/\\s*$" },
+      "action": { "indent": "none", "removeText": 1 }
+    },
+    // `/// text|` and `//! text|` doc lines continue; Enter on an empty `///` line ends the block
+    {
+      "beforeText": { "pattern": "^\\s*///(?!/)\\s*\\S" },
+      "action": { "indent": "none", "appendText": "/// " }
     },
     {
-      "beforeText": "^\\s*/\\*(?!.*\\*/).*$",
-      "action": {
-        "indent": "indentOutdent",
-        "appendText": " * "
-      }
+      "beforeText": { "pattern": "^\\s*//!\\s*\\S" },
+      "action": { "indent": "none", "appendText": "//! " }
     },
+    // splitting a `//` comment in the middle of its text keeps the rest commented
     {
-      "beforeText": "^\\s*\\* (?!.*\\*/).*$",
-      "action": {
-        "indent": "none",
-        "appendText": "* "
-      }
+      "beforeText": { "pattern": "^\\s*//\\s*\\S|\\s//\\s+\\S" },
+      "afterText": { "pattern": "^(?!\\s*$)" },
+      "action": { "indent": "none", "appendText": "// " }
     },
+    // `"""|"""` in a target template: put the body on its own indented line
     {
-      "beforeText": "^\\s*\"\"\".*$",
-      "action": {
-        "indent": "none"
-      }
+      "beforeText": { "pattern": "\"\"\"\\s*$" },
+      "afterText": { "pattern": "^\\s*\"\"\"" },
+      "action": { "indent": "indentOutdent" }
+    },
+    // after a single-statement `if (c)` / `else` / loop body line, go back to the outer level
+    {
+      "previousLineText": { "pattern": "^\\s*(((else ?)?if|while|for|foreach|repeat)\\s*\\(.*\\)\\s*|else\\s*)$" },
+      "beforeText": { "pattern": "^\\s+([^{i\\s]|i(?!f\\b))" },
+      "action": { "indent": "outdent" }
     }
   ]
 }

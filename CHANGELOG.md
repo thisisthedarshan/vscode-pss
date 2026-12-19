@@ -14,8 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Embedded C, C++, and SystemVerilog highlighting in target-template exec blocks and functions (`C`, `DPI_C`, `CPP`, `SV`).
 - Highlighting for the core library (Annex C) functions, types, and constants, collection/string methods, coverage `option.*` names, format specifiers, and escaped identifiers.
 
+### Fixed
+
+- Pressing Enter in block comments: no more stray indentation after `/**` (it only splits around an auto-closed ` */`), blank ` *` lines keep their asterisk, and the line after ` */` lines up with the comment again. Comment lines no longer affect auto-indentation of the code around them.
+- `'` and `` ` `` are no longer auto-closed in code (`'` only appears in based literals like `4'hF`).
+
 ### Changed
 
+- Language configuration: `///` and `//!` doc lines continue on Enter (an empty one ends the block), splitting a `//` comment keeps the rest commented, Enter between `"""` and `"""` opens an indented template body, `if`/`else`/`while`/`foreach`/`repeat` single-statement bodies indent and outdent, `// region` / `// endregion` folding markers, `/*!` auto-closes, and double-click selects based literals (`8'hFF`) and escaped identifiers whole. `.member` no longer counts as one word (it broke completion filtering after `.`).
 - Numeric literals follow the 3.1 grammar (based literals such as `4'sd12`, floats, `_` separators).
 - Scopes now use standard TextMate names so any color theme applies.
 
