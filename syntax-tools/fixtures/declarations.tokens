@@ -1,0 +1,249 @@
+1:1 "//" comment.line.double-slash.pss punctuation.definition.comment.pss
+1:3 " Declaration statements: multiple declarators vs value lists, multi-line declarations and parameter lists, directive declarations." comment.line.double-slash.pss
+2:1 "struct" meta.declaration.pss storage.type.struct.pss
+2:8 "s" meta.declaration.pss entity.name.type.struct.pss
+2:10 "{" punctuation.section.braces.pss
+2:12 "int" meta.declaration.variable.pss storage.type.primitive.pss
+2:16 "a" meta.declaration.variable.pss
+2:17 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+2:19 "b" meta.declaration.variable.pss
+2:20 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+2:22 "c" meta.declaration.variable.pss
+2:23 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+2:25 "d" meta.declaration.variable.pss
+2:26 ";" punctuation.terminator.statement.pss
+2:28 "}" punctuation.section.braces.pss
+2:29 ";" punctuation.terminator.statement.pss
+3:1 "rand" meta.declaration.variable.pss storage.modifier.pss
+3:6 "bit" meta.declaration.variable.pss storage.type.primitive.pss
+3:9 "[" meta.declaration.variable.pss punctuation.section.brackets.pss
+3:10 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+3:11 "]" meta.declaration.variable.pss punctuation.section.brackets.pss
+3:13 "a" meta.declaration.variable.pss
+3:15 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+3:17 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+3:18 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+3:20 "b" meta.declaration.variable.pss
+3:21 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+3:23 "c" meta.declaration.variable.pss
+3:25 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+3:27 "0" meta.declaration.variable.pss constant.numeric.octal.pss
+3:28 ";" punctuation.terminator.statement.pss
+4:1 "static" meta.declaration.variable.pss storage.modifier.pss
+4:8 "const" meta.declaration.variable.pss storage.modifier.pss
+4:14 "int" meta.declaration.variable.pss storage.type.primitive.pss
+4:18 "X" meta.declaration.variable.pss
+4:20 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+4:22 "f" meta.declaration.variable.pss entity.name.function.pss
+4:23 "(" meta.declaration.variable.pss punctuation.section.parens.pss
+4:24 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+4:25 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+4:27 "2" meta.declaration.variable.pss constant.numeric.decimal.pss
+4:28 ")" meta.declaration.variable.pss punctuation.section.parens.pss
+4:29 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+4:31 "Y" meta.declaration.variable.pss
+4:33 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+4:35 "{" meta.declaration.variable.pss punctuation.section.braces.pss
+4:36 "3" meta.declaration.variable.pss constant.numeric.decimal.pss
+4:37 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+4:39 "4" meta.declaration.variable.pss constant.numeric.decimal.pss
+4:40 "}" meta.declaration.variable.pss punctuation.section.braces.pss
+4:41 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+4:43 "Z" meta.declaration.variable.pss
+4:44 ";" punctuation.terminator.statement.pss
+5:1 "my_t" meta.declaration.variable.pss entity.name.type.pss
+5:5 "<" meta.declaration.variable.pss punctuation.definition.template.pss
+5:6 "8" meta.declaration.variable.pss constant.numeric.decimal.pss
+5:7 ">" meta.declaration.variable.pss punctuation.definition.template.pss
+5:9 "m1" meta.declaration.variable.pss
+5:12 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+5:14 "{" meta.declaration.variable.pss punctuation.section.braces.pss
+5:15 "." meta.declaration.variable.pss punctuation.accessor.pss
+5:16 "a" meta.declaration.variable.pss
+5:18 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+5:20 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+5:21 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+5:23 "." meta.declaration.variable.pss punctuation.accessor.pss
+5:24 "b" meta.declaration.variable.pss
+5:26 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+5:28 "2" meta.declaration.variable.pss constant.numeric.decimal.pss
+5:29 "}" meta.declaration.variable.pss punctuation.section.braces.pss
+5:30 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+5:32 "m2" meta.declaration.variable.pss
+5:34 ";" punctuation.terminator.statement.pss
+6:1 "list" meta.declaration.variable.pss storage.type.collection.pss
+6:5 "<" meta.declaration.variable.pss punctuation.definition.template.pss
+6:6 "int" meta.declaration.variable.pss storage.type.primitive.pss
+6:9 ">" meta.declaration.variable.pss punctuation.definition.template.pss
+6:11 "l1" meta.declaration.variable.pss
+6:14 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+6:16 "{" meta.declaration.variable.pss punctuation.section.braces.pss
+6:17 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+6:18 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+6:20 "2" meta.declaration.variable.pss constant.numeric.decimal.pss
+6:21 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+6:23 "3" meta.declaration.variable.pss constant.numeric.decimal.pss
+6:24 "}" meta.declaration.variable.pss punctuation.section.braces.pss
+6:25 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+6:27 "l2" meta.declaration.variable.pss
+6:29 ";" punctuation.terminator.statement.pss
+7:1 "x " 
+7:3 "=" keyword.operator.assignment.pss
+7:5 "{" punctuation.section.braces.pss
+7:6 "a" 
+7:7 "," punctuation.separator.comma.pss
+7:8 " b" 
+7:10 "}" punctuation.section.braces.pss
+7:11 ";" punctuation.terminator.statement.pss
+8:1 "foo" entity.name.function.pss
+8:4 "(" punctuation.section.parens.pss
+8:5 "a" 
+8:6 "," punctuation.separator.comma.pss
+8:7 " b" 
+8:9 ")" punctuation.section.parens.pss
+8:10 ";" punctuation.terminator.statement.pss
+9:1 "input" meta.declaration.variable.pss storage.modifier.pss
+9:7 "buf_s" meta.declaration.variable.pss entity.name.type.pss
+9:13 "in1" meta.declaration.variable.pss
+9:16 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+9:18 "in2" meta.declaration.variable.pss
+9:21 ";" punctuation.terminator.statement.pss
+10:1 "my_e" meta.declaration.variable.pss entity.name.type.pss
+10:6 "in" meta.declaration.variable.pss keyword.operator.word.in.pss
+10:9 "[" meta.declaration.variable.pss punctuation.section.brackets.pss
+10:10 "A" meta.declaration.variable.pss
+10:11 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+10:12 " B" meta.declaration.variable.pss
+10:14 "]" meta.declaration.variable.pss punctuation.section.brackets.pss
+10:16 "e1" meta.declaration.variable.pss
+10:18 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+10:20 "e2" meta.declaration.variable.pss
+10:22 ";" punctuation.terminator.statement.pss
+11:1 "int" meta.declaration.variable.pss storage.type.primitive.pss
+11:5 "arr" meta.declaration.variable.pss
+11:8 "[" meta.declaration.variable.pss punctuation.section.brackets.pss
+11:9 "4" meta.declaration.variable.pss constant.numeric.decimal.pss
+11:10 "]" meta.declaration.variable.pss punctuation.section.brackets.pss
+11:12 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+11:14 "{" meta.declaration.variable.pss punctuation.section.braces.pss
+11:15 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+11:16 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+11:18 "2" meta.declaration.variable.pss constant.numeric.decimal.pss
+11:19 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+11:21 "3" meta.declaration.variable.pss constant.numeric.decimal.pss
+11:22 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+11:24 "4" meta.declaration.variable.pss constant.numeric.decimal.pss
+11:25 "}" meta.declaration.variable.pss punctuation.section.braces.pss
+11:26 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+11:28 "k" meta.declaration.variable.pss
+11:29 ";" punctuation.terminator.statement.pss
+12:1 "int" meta.declaration.variable.pss storage.type.primitive.pss
+12:5 "a1" meta.declaration.variable.pss
+12:8 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+12:10 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+12:11 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+13:5 "a2" meta.declaration.variable.pss
+13:8 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+13:10 "2" meta.declaration.variable.pss constant.numeric.decimal.pss
+13:11 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+13:13 "//" meta.declaration.variable.pss comment.line.double-slash.pss punctuation.definition.comment.pss
+13:15 " trailing" meta.declaration.variable.pss comment.line.double-slash.pss
+14:5 "a3" meta.declaration.variable.pss
+14:7 ";" punctuation.terminator.statement.pss
+15:1 "int" meta.declaration.variable.pss storage.type.primitive.pss
+15:5 "q" meta.declaration.variable.pss
+15:7 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+15:8 " a " meta.declaration.variable.pss
+15:11 ">" meta.declaration.variable.pss keyword.operator.relational.pss
+15:12 " b" meta.declaration.variable.pss
+15:14 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+15:16 "r" meta.declaration.variable.pss
+15:17 ";" punctuation.terminator.statement.pss
+16:1 "function" meta.function.pss storage.type.function.pss
+16:10 "void" meta.function.pss storage.type.primitive.pss
+16:15 "f" meta.function.pss entity.name.function.pss
+16:16 "(" punctuation.section.parens.pss
+17:5 "int" meta.declaration.variable.pss storage.type.primitive.pss
+17:9 "p1" meta.declaration.variable.pss
+17:11 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+18:5 "int" meta.declaration.variable.pss storage.type.primitive.pss
+18:9 "p2" meta.declaration.variable.pss
+18:11 ")" punctuation.section.parens.pss
+18:13 "{" punctuation.section.braces.pss
+19:3 "int" meta.declaration.variable.pss storage.type.primitive.pss
+19:7 "local" meta.declaration.variable.pss
+19:13 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+19:15 "0" meta.declaration.variable.pss constant.numeric.octal.pss
+19:16 ";" punctuation.terminator.statement.pss
+20:1 "}" punctuation.section.braces.pss
+21:1 "action" meta.declaration.pss storage.type.action.pss
+21:8 "A" meta.declaration.pss entity.name.type.action.pss
+21:9 "<" meta.declaration.pss meta.template.parameters.pss punctuation.definition.template.pss
+22:3 "int" meta.declaration.pss meta.template.parameters.pss storage.type.primitive.pss
+22:7 "N" meta.declaration.pss meta.template.parameters.pss
+22:9 "=" meta.declaration.pss meta.template.parameters.pss keyword.operator.assignment.pss
+22:11 "4" meta.declaration.pss meta.template.parameters.pss constant.numeric.decimal.pss
+22:12 "," meta.declaration.pss meta.template.parameters.pss punctuation.separator.comma.pss
+23:3 "type" meta.declaration.pss meta.template.parameters.pss storage.type.category.pss
+23:8 "T" meta.declaration.pss meta.template.parameters.pss entity.name.type.parameter.pss
+23:9 ">" meta.declaration.pss meta.template.parameters.pss punctuation.definition.template.pss
+23:11 ":" meta.declaration.pss punctuation.separator.inheritance.pss
+23:13 "base_a" meta.declaration.pss entity.other.inherited-class.pss
+23:20 "{" punctuation.section.braces.pss
+24:3 "rand" meta.declaration.variable.pss storage.modifier.pss
+24:8 "int" meta.declaration.variable.pss storage.type.primitive.pss
+24:12 "z" meta.declaration.variable.pss
+24:13 ";" punctuation.terminator.statement.pss
+25:1 "}" punctuation.section.braces.pss
+26:1 "string" meta.declaration.variable.pss storage.type.primitive.pss
+26:8 "v" meta.declaration.variable.pss
+26:10 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+26:12 "\"\"\"" meta.declaration.variable.pss string.quoted.triple.pss punctuation.definition.string.begin.pss
+26:15 "{%" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss punctuation.section.embedded.begin.pss
+26:18 "int" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss meta.declaration.variable.pss storage.type.primitive.pss
+26:22 "i" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss meta.declaration.variable.pss
+26:24 "=" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss meta.declaration.variable.pss keyword.operator.assignment.pss
+26:26 "0" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss meta.declaration.variable.pss constant.numeric.octal.pss
+26:27 "," meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss meta.declaration.variable.pss punctuation.separator.comma.pss
+26:29 "j" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss meta.declaration.variable.pss
+26:30 ";" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss punctuation.terminator.statement.pss
+26:32 "%}" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.directive.pss punctuation.section.embedded.end.pss
+26:34 "{{" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.expression.mustache.pss punctuation.section.embedded.begin.pss
+26:36 "i" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.expression.mustache.pss
+26:37 "}}" meta.declaration.variable.pss string.quoted.triple.pss meta.embedded.expression.mustache.pss punctuation.section.embedded.end.pss
+26:39 "\"\"\"" meta.declaration.variable.pss string.quoted.triple.pss punctuation.definition.string.end.pss
+26:42 ";" punctuation.terminator.statement.pss
+27:1 "action" meta.declaration.variable.pss storage.modifier.pss
+27:8 "bit" meta.declaration.variable.pss storage.type.primitive.pss
+27:11 "[" meta.declaration.variable.pss punctuation.section.brackets.pss
+27:12 "4" meta.declaration.variable.pss constant.numeric.decimal.pss
+27:13 "]" meta.declaration.variable.pss punctuation.section.brackets.pss
+27:15 "amax" meta.declaration.variable.pss
+27:19 ";" punctuation.terminator.statement.pss
+28:1 "my_t typing_no_semicolon" 
+29:1 "struct" meta.declaration.pss storage.type.struct.pss
+29:8 "after_s" meta.declaration.pss entity.name.type.struct.pss
+29:16 "{" punctuation.section.braces.pss
+29:18 "int" meta.declaration.variable.pss storage.type.primitive.pss
+29:22 "w" meta.declaration.variable.pss
+29:23 ";" punctuation.terminator.statement.pss
+29:25 "}" punctuation.section.braces.pss
+30:1 "int" meta.declaration.variable.pss storage.type.primitive.pss
+30:5 "m" meta.declaration.variable.pss
+30:7 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+30:8 " a " meta.declaration.variable.pss
+30:11 "+" meta.declaration.variable.pss keyword.operator.arithmetic.pss
+31:1 "    b" meta.declaration.variable.pss
+31:6 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+31:8 "n" meta.declaration.variable.pss
+31:9 ";" punctuation.terminator.statement.pss
+32:1 "int" meta.declaration.variable.pss storage.type.primitive.pss
+32:5 "o" meta.declaration.variable.pss
+32:7 "=" meta.declaration.variable.pss keyword.operator.assignment.pss
+32:9 "f" meta.declaration.variable.pss entity.name.function.pss
+32:10 "(" meta.declaration.variable.pss punctuation.section.parens.pss
+33:3 "1" meta.declaration.variable.pss constant.numeric.decimal.pss
+33:4 ")" meta.declaration.variable.pss punctuation.section.parens.pss
+33:5 "," meta.declaration.variable.pss punctuation.separator.comma.pss
+33:7 "p" meta.declaration.variable.pss
+33:8 ";" punctuation.terminator.statement.pss

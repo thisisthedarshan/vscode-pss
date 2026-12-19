@@ -1,0 +1,5 @@
+// Fixed bugs: parenthesised template defaults, extend monitor, built-ins after '.', nested template closers.
+action my_a <int width, bool is_wide = (width > 10) > { }
+extend monitor pci_c::rd { }
+x = s.prev.v + a.initial;
+list<list<int>> ll;

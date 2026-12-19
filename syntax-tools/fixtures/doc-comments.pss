@@ -1,0 +1,112 @@
+// Doxygen doc comments: block, Qt, banner and line styles; brief; commands; Markdown; parameter hints.
+/**
+ * Computes the checksum of a buffer. Details follow here and are **not** part of the brief.
+ *
+ * Uses `crc32` internally, see @ref crc_c and <https://www.doxygen.nl>.
+ * Supports *italic*, _also italic_, __bold__, ***both*** and ~~struck~~ text; snake_case_name stays plain.
+ *
+ * @param[in] data    the buffer to read
+ * @param[in,out] len number of bytes
+ *                   @default 64 @range [1..4096]
+ * @param mode        transfer mode
+ * @default READ
+ * @param width       bus width @default 32 @range 8..64
+ * @param depth       FIFO depth
+ * @max 16
+ * @min 1
+ * @tparam T          element type
+ * @return the checksum, or @c 0 when @p len is 0
+ * @note Call @b only after reset; @e never from an ISR.
+ * @deprecated use crc2() instead
+ */
+function int crc(list<int> data, int len, int mode, int width, int depth);
+
+/*!
+ * @brief Qt-style block with an explicit brief
+ *        that spans two lines.
+ *
+ * # Heading
+ * - first item
+ * - [x] checked item
+ * 1. numbered
+ * > quoted text
+ * [link text](https://example.com "title") and <b>html</b> tags, escapes \@ and \\.
+ * Inline math \f$ x^2 \f$.
+ */
+action a_t { }
+
+/*****************************************************************
+ * Banner-style doc block. The brief is the first sentence.
+ *
+ * ```pss
+ * action b_t { rand bit[4] x; constraint x > 2; }
+ * ```
+ * ~~~{.c}
+ * int main(void) { return 0; }
+ * ~~~
+ * @code
+ * do b_t;
+ * @endcode
+ * @verbatim raw *text* stays raw @endverbatim
+ *****************************************************************/
+component pss_top { }
+
+/// Line-style brief. More detail.
+/// @param x value
+/// @default 4'hF @range 0-15
+//! Qt line style also works.
+function void lf(bit[4] x);
+
+struct s_t {
+    int a; ///< member doc after a field
+    int b; /**< block member doc */
+}
+
+/* plain block comment with @param not doc */
+/*** one-line stars ***/ int c;
+/**/ int d;
+//// four slashes is a plain comment
+
+// Edge cases: unclosed fence / @code must stop at */; paragraphs end at Markdown blocks; no stray emphasis.
+/**
+ * Unclosed fence and code inside a doc
+ * ```pss
+ * action x { constraint { a > 1
+ */
+action after_fence { }
+/** @code
+ * struct s { int a;
+ */
+struct after_code { }
+/** brief without period
+ * continues
+ */
+int z;
+/// open brief
+int w;
+/** a * b * c, 2*3*4, x_y_z, *nope */
+int v;
+/// Line doc with code:
+/// ```pss
+/// do b_t;
+/// ```
+int after_line_fence;
+/// ```pss
+/// action open_in_line_doc {
+int after_open_line_fence;
+
+// Parameter hints: @default/@range/@min/@max only inside a @param or \param paragraph, in any order.
+/**
+ * Brief.
+ * @param my_var this is the variable input for xyz
+ * @default 1
+ * @range 1-20
+ * \param depth FIFO depth
+ *   @max 16 @min 1
+ *   @default 4
+ * @param r @range [0..7] @default 0
+ * @return nothing
+ * @default 3 after return stays plain
+ */
+/** @range 1-20 with no param stays plain */
+function void hints(int my_var, int depth, int r);

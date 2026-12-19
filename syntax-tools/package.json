@@ -1,0 +1,19 @@
+{
+  "name": "pss-syntax-tools",
+  "private": true,
+  "description": "Generator and regression checks for syntaxes/pss.tmLanguage.json",
+  "type": "module",
+  "scripts": {
+    "generate": "python3 generate.py",
+    "corpus": "python3 extract-lrm-examples.py",
+    "check": "node check.mjs",
+    "update": "node check.mjs --update",
+    "preview": "node render-preview.mjs"
+  },
+  "devDependencies": {
+    "shiki": "^3.0.0",
+    "tm-grammars": "^1.32.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  }
+}

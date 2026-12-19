@@ -209,6 +209,8 @@
     "rebuild": "npm run clean && npm run compile",
     "prod": "npm run update-server && npm run clean && npm run check-types && npm run compile",
     "vscode:prepublish": "npm run prod",
+    "syntax:generate": "python3 syntax-tools/generate.py",
+    "syntax:check": "npm --prefix syntax-tools run check",
     "gen-release": "rm -f release-pss-vsc.vsix && vsce package && cp $(ls -t *.vsix | head -n 1) release-pss-vsc.vsix && echo Release created"
   }
 }

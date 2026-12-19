@@ -17,6 +17,7 @@ themes/**
 esbuild.js
 .gitmodules
 antlr.jar
+syntax-tools/**
 
 # But not these
 !**/LICENSE

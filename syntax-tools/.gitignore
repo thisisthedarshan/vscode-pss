@@ -1,0 +1,4 @@
+node_modules/
+# Accellera LRM examples, extracted locally by extract-lrm-examples.py
+.corpus/
+*.html

@@ -1,0 +1,78 @@
+// Broad construct coverage: declarations, activities, constraints, coverage, templates, literals. Lines with 09 and \x are intentionally invalid.
+import std_pkg::*;
+import addr_reg_pkg as arp;
+@doc(.text = "x") struct S : base_s { rand bit[8] in [0..10] x; }
+pure component pc_c<int N = 4, type T = int> : base_c, other_c { }
+abstract action base_a { }
+action A<struct T : base_s> : base_a {
+  input buf_s in_b; output buf_s out_b;
+  lock res_r r1; share res_r r2;
+  action int adf;
+  ref component cref;
+  list<list<int>> ll;
+  map<string, my_s> m = {"a": {.x=1}};
+  my_t<8, bit> tv;
+  pkg::sub::t qv;
+  string in ["a", "b"] sv;
+  constraint c1 { x in [1..3, 5..]; dist x in [1 := 2, [3..4] :/ 5]; soft x > 2; }
+  dynamic constraint dc { x -> y == 1; unique {a, b}; default x == 3; default disable y; }
+  static constraint numeric cv(numeric a) { a + 1; }
+  covergroup cg(int p) { option.at_least = 2; cp : coverpoint p iff (p > 0) { bins b[] = {[0..3]}; illegal_bins ib = default; } cr : cross cp, cp; }
+  cg cgi(x) with { option.weight = 2; };
+  exec pre_solve { super; int i = 0; repeat (j : 4) { i += j; } while (i < 10) i++; }
+  activity {
+    L1: parallel join_branch (L2) { L2: do B; do C with { x == 1; }; }
+    select { (x > 1) [2]: a1; [3]: a2; }
+    replicate (i : 4) R[]: do D;
+    match (x) { [1..2]: a1; default: a2; }
+    schedule join_first (1) { a1; a2; }
+    foreach (e : arr[idx]) a1;
+    bind a1.out_b a2.in_b;
+    sym_f(3);
+  }
+  symbol sym_f (int n) { repeat (n) do B; }
+}
+monitor M { activity { concat { eventually a; overlap { b; c; } } } }
+override { type A with B; instance root.a1 with C; }
+typedef list<my_s> my_list_t;
+enum e_e : bit[4] { E0 = 'h1, E1 = 4'sd3, E2 = 0x7_F, E3 = 0b10, E4 = 017, E5 = 09 }
+function my_s f(input int a, output my_t b, const ref action ra, type T, struct S2, int args ...);
+import target C function void cf(int a);
+import solve CPP static pure function int pf();
+export target function ef;
+export solve A(int a);
+target SV function void sv_f(int a) = """ $display("{{a}}"); """;
+exec body C = """
+  for (int i = 0; i < {{n}}; i++) {
+  {% if (x > 1) %}
+    if (a) {
+  {% else %}
+    if (b) {
+  {%%}
+      foo("{{name}}"); /* {{n}} */
+    }
+  }
+""";
+int after_c_template;
+exec body DPI_C = """ dpi_call({{x}}); """;
+exec header ASM = """ mov r0, #{{x}} """;
+exec run_start SV = """
+  task t(); {# hidden {{x}} #} endtask
+""";
+exec file "out/{{name}}.c" = """ int z = {{z}}; """;
+exec file "gen.sv" = """ module m; endmodule """;
+exec declaration C = tag {.k = 1} : """ int q; """;
+compile if (compile has (A)) { } else { }
+compile assert (N > 0, "msg");
+x = -4'sd12 / 3 ** 2 >> 1 & ~y | z ^ w;
+s = """{% repeat (i : n) %}{{i}}{%%}{# c #}{#} tail""";
+q = "esc \n \x \101 %d";
+\esc+id = 1.5e-3;
+a ? b : c;
+y = (bit[8]) x[7:0];
+printf = message(LOW, "x");
+v = arr.size() + m.keys().size() + this.x + super.y + comp.z;
+function void g(ref action ra, type T, numeric n, int ... rest);
+parallel { L5: do C; L6: do D; }
+exec file """{{n}}.h""" = """ int h; """;
+y = a >> 2 << 1;

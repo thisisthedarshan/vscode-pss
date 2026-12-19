@@ -1,0 +1,33 @@
+// Declaration statements: multiple declarators vs value lists, multi-line declarations and parameter lists, directive declarations.
+struct s { int a, b, c, d; };
+rand bit[1] a = 1, b, c = 0;
+static const int X = f(1, 2), Y = {3, 4}, Z;
+my_t<8> m1 = {.a = 1, .b = 2}, m2;
+list<int> l1 = {1, 2, 3}, l2;
+x = {a, b};
+foo(a, b);
+input buf_s in1, in2;
+my_e in [A, B] e1, e2;
+int arr[4] = {1, 2, 3, 4}, k;
+int a1 = 1,
+    a2 = 2, // trailing
+    a3;
+int q = a > b, r;
+function void f(
+    int p1,
+    int p2) {
+  int local = 0;
+}
+action A<
+  int N = 4,
+  type T> : base_a {
+  rand int z;
+}
+string v = """{% int i = 0, j; %}{{i}}""";
+action bit[4] amax;
+my_t typing_no_semicolon
+struct after_s { int w; }
+int m = a +
+    b, n;
+int o = f(
+  1), p;
