@@ -15,6 +15,7 @@ import { statSync } from 'fs-extra';
 import { formatFileHeader, formatDate } from './providers/headerFormatter';
 import { FLIP_BIT_COMMAND, flipBitToken, registerNumberBits } from './providers/numberBits';
 import { foldingRanges } from './providers/folding';
+import { registerFileListPicker } from './providers/fileLists';
 
 let client: LanguageClient;
 
@@ -204,7 +205,7 @@ export function activate(context: vscode.ExtensionContext) {
 	);
 
 	// Start the client. This will also launch the server
-	client.start().catch(error => {
+	client.start().then(() => registerFileListPicker(context, client), error => {
 		console.error('Failed to start language client:', error);
 	});
 }

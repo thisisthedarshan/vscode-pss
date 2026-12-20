@@ -93,6 +93,10 @@
       {
         "command": "pss.generateDoxygenComment",
         "title": "Generate Doxygen comments for a keyword on current line"
+      },
+      {
+        "command": "pss.selectFileList",
+        "title": "PSS: Select Primary File List"
       }
     ],
     "keybindings": [
@@ -188,6 +192,13 @@
         "title": "Language Server",
         "order": 2,
         "properties": {
+          "PSS.primaryFileList": {
+            "scope": "window",
+            "type": "string",
+            "default": "",
+            "order": 0,
+            "markdownDescription": "The file list (`.f` or `.psf`) that is the project, when the workspace has several: only the files it names, with the lists it includes, see each other. A path relative to the first workspace folder, or absolute. Empty: every file list is a project of its own.\n\nWhen there is more than one list, the status bar shows the current one at the bottom right; click it (or run **PSS: Select Primary File List**) to switch.\n\nA file list names `.pss` files and other lists, one or more per line, with `-f`/`-F`, or just the list's path:\n```\npath1.pss\n-pss path2.pss\ncommon.f\n$LAB_ROOT/extra.psf\n```\nAn environment variable that is not set is reported in the PSS output and its entry skipped."
+          },
           "PSS.trace.server": {
             "type": "string",
             "enum": [
@@ -196,7 +207,8 @@
               "verbose"
             ],
             "default": "off",
-            "description": "[Debug] Enable/disable LSP server message tracing for PSS."
+            "description": "[Debug] Enable/disable LSP server message tracing for PSS.",
+            "order": 1
           }
         }
       }

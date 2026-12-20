@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Flip a bit of a number from its hover: each bit of the binary representation is a link, and clicking it rewrites the literal in its own style (base, hex case, digits, underscores, size, `'s`) and shows the hover again. The language server renders the hover and says which literal and which bit (a minus counts when it is a sign, as in `v += -5` or `a - -5`, not in `a-5` or `v -= 5`); the extension works out the new text itself. Hovers may run only this command (`pss.number.flipBit`), never any other, and it acts only on links carrying a secret this window gives its language server, so a command link written in a doc comment does nothing. It also checks that the literal still reads as it did. `npm test` runs the tests of the literal rewriting.
 - Folding: `{ }` blocks and triple-quoted strings fold whatever their indentation (the closing line stays visible), block comments fold as comments, and indentation folds too: a line folds the more indented lines after it, so a comment heading a group of indented declarations folds the group.
 - Settings page in three groups (Formatting, File Header, Language Server). Each formatting setting shows a before/after example, and there is a new **Align Scope** setting (`PSS.alignScope`: `chunk` or `global`) for which lines the format patterns line up across.
+- Primary file list: when the workspace has more than one file list (`.f`, `.psf`) that no other list includes, the status bar shows the one in use at the bottom right. Clicking it (or **PSS: Select Primary File List**) switches to another one, or to all of them, and saves the choice in the workspace setting `PSS.primaryFileList`.
 
 ### Changed
 
@@ -36,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Word-based suggestions are off by default in PSS files (`[pss]` `editor.wordBasedSuggestions`), so completion shows only what the language server offers; inside doc comments that is Doxygen commands and `@param` names, not words from the file.
 - The bundled language server now formats with its new formatter: it changes only whitespace, never touches strings, triple-quoted code or lines it cannot parse, aligns patterns visually and wraps at **Wrap At** with call arguments one indent past the function name.
 - The bundled formatter keeps every blank line, keeps an inline covergroup's name on its closing brace line, and leaves the lines it cannot parse as written when it wraps.
+- The bundled language server reads file lists that name another list on its own line (`common.f`), and reports environment variables that are not set.
 
 ### Fixed
 
