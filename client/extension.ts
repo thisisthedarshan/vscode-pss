@@ -14,6 +14,7 @@ import { DoxygenGenerationRequest, RequestDoxygenGeneration } from './types';
 import { statSync } from 'fs-extra';
 import { formatFileHeader, formatDate } from './providers/headerFormatter';
 import { FLIP_BIT_COMMAND, flipBitToken, registerNumberBits } from './providers/numberBits';
+import { foldingRanges } from './providers/folding';
 
 let client: LanguageClient;
 
@@ -97,6 +98,12 @@ export function activate(context: vscode.ExtensionContext) {
 
 	/* Flipping a bit of a number from its hover */
 	registerNumberBits(context);
+
+	/* Folding: braces, triple-quoted strings, block comments and indentation */
+	context.subscriptions.push(vscode.languages.registerFoldingRangeProvider({ language: 'pss' }, {
+		provideFoldingRanges: (doc) => foldingRanges(doc.getText(), vscode.workspace.getConfiguration('editor', doc).get<number>('tabSize', 4))
+			.map((f) => new vscode.FoldingRange(f.start, f.end, f.comment ? vscode.FoldingRangeKind.Comment : undefined))
+	}));
 
 	/*********		Server Part		********/
 	// The server is implemented in node
