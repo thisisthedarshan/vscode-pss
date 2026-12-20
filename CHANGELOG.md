@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings page in three groups (Formatting, File Header, Language Server). Each formatting setting shows a before/after example, and there is a new **Align Scope** setting (`PSS.alignScope`: `chunk` or `global`) for which lines the format patterns line up across.
 - Primary file list: when the workspace has more than one file list (`.f`, `.psf`) that no other list includes, the status bar shows the one in use at the bottom right. Clicking it (or **PSS: Select Primary File List**) switches to another one, or to all of them, and saves the choice in the workspace setting `PSS.primaryFileList`.
 - **Go to Type Definition** and **Go to Implementations** from the bundled language server: the type of a field, handle, parameter or call, and the `extend` statements and derived types of a type.
+- New-release check: once per start the extension asks GitHub whether a newer release is out and, if so, offers **Open Release** or **Skip This Version**. Only the public release list is fetched. The setting `PSS.checkForUpdates` turns it off. The bundled language server's own check is off, since it updates with the extension.
 
 ### Changed
 

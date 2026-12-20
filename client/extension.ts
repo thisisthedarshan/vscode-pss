@@ -15,12 +15,14 @@ import { statSync } from 'fs-extra';
 import { formatFileHeader, formatDate } from './providers/headerFormatter';
 import { FLIP_BIT_COMMAND, flipBitToken, registerNumberBits } from './providers/numberBits';
 import { foldingRanges } from './providers/folding';
+import { noticeNewRelease } from './providers/releaseNotice';
 import { registerFileListPicker } from './providers/fileLists';
 
 let client: LanguageClient;
 
 export function activate(context: vscode.ExtensionContext) {
 	console.log("Started PSS Language Support Extension :D");
+	void noticeNewRelease(context);
 
 
 	/* Command to add header to current file */
@@ -163,6 +165,8 @@ export function activate(context: vscode.ExtensionContext) {
 		initializationOptions: {
 			/* This extension contributes the PSS token types (component, action, ...): ask the server for them */
 			semanticTokenTypes: 'pss',
+			/* The server ships inside this extension, which checks for its own releases */
+			checkForUpdates: false,
 			/* Links on the bits of a number's hover: they run this command, with this window's token */
 			numberBitEdits: { command: FLIP_BIT_COMMAND, token: flipBitToken },
 			capabilities: {

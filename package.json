@@ -209,6 +209,13 @@
             "default": "off",
             "description": "[Debug] Enable/disable LSP server message tracing for PSS.",
             "order": 1
+          },
+          "PSS.checkForUpdates": {
+            "scope": "application",
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "markdownDescription": "Once per start, ask GitHub whether a newer release of this extension is out, and say so if it is. Only the public release list is fetched; nothing about you or your workspace is sent."
           }
         }
       }
