@@ -19,15 +19,10 @@ esbuild.js
 antlr.jar
 syntax-tools/**
 
-# But not these
-!**/LICENSE
-!node_modules/vscode-jsonrpc/**/*.*j*
-!node_modules/{minimatch,brace-expansion,concat-map,balanced-match}/**/*.j*
-!node_modules/{semver,lru-cache,yallist}/**/*.j*
-!node_modules/vscode-language*/**/*.j*
-!node_modules/antlr4/**/*.*j*
-!node_modules/fs-extra/**/*.*j*
-!node_modules/universalify/**/*.*j*
-!node_modules/graceful-fs/**/*.j*
-!node_modules/jsonfile/**/*.*j*
-!node_modules/lodash*/**/*.*j*
+*.vsix
+**/tsconfig.tsbuildinfo
+
+# The client and server are bundled into dist/ (esbuild.js): no node_modules are shipped
+# But not these: the extension's own licenses
+!LICENSE
+!LICENSE-SERVER

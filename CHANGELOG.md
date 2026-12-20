@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Semantic token types for PSS, each with a standard fallback for themes that do not know it: `component`, `action`, `monitor`, `covergroup` (class), `buffer`, `stream`, `state`, `resource` (struct), `coverpoint` (property); TextMate scopes for them; and the modifiers `inactive`, `random`, `enumTyped`, `structTyped`, `componentTyped`, `actionTyped`, `flowObjectTyped`, `resourceTyped`, `collectionTyped`, for colouring in `editor.semanticTokenColorCustomizations` (for example `"property.enumTyped"` or `"*.random"`). The client asks the language server for these types (`semanticTokenTypes: "pss"`).
 - Value hints (`@default`, `@range`, `@min`, `@max`) are also highlighted in the brief and description of a doc comment, where they describe the declaration itself (a field or constant); there a `@range` needs two bounds or brackets. In `@return`, `@note` and other section paragraphs they stay plain text, as the language server reads them.
+### Changed
+
+- The extension ships the new Tree-sitter based language server. `esbuild.js` bundles the client and the server (the `server` submodule) into one file each, and copies the server's two WebAssembly files (`web-tree-sitter.wasm` and the PSS grammar, `tree-sitter-pss.wasm`) next to them, so the package carries no `node_modules` (17 files, about 465 KB).
+- Build scripts: `npm run build-server` installs and builds the server in `server/`, grammar included; `npm run compile` type-checks the client and bundles both; `vsce package` (`vscode:prepublish`) builds the server that is checked out in `server/` and no longer updates the submodule first: run `npm run update-server` (or `full-build`) for that.
+- `antlr4` and `lodash.debounce` are no longer dependencies, and `@vscode/vsce` is updated to 4.x (3.x fails to start on Node 26).
+
 ### Fixed
 
 - The `extend` snippet offered the literal text `|component,action|` instead of a choice; it now offers every extendable type.
