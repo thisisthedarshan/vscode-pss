@@ -2,91 +2,90 @@
 
 [![VS Code Marketplace](https://vsmarketplacebadges.dev/version/darshan.dsp-vsc-pss.svg
 )](https://marketplace.visualstudio.com/items?itemName=Darshan.dsp-vsc-pss)
-![Visual Studio Marketplace Downloads](https://img.shields.io/visual-studio-marketplace/d/Darshan.dsp-vsc-pss?label=VS%20Code%20Marketplace%20Downloads)
+[![Visual Studio Marketplace Downloads](https://vsmarketplacebadges.dev/downloads-short/darshan.dsp-vsc-pss.svg?label=VS%20Code%20Marketplace%20Downloads)](https://marketplace.visualstudio.com/items?itemName=Darshan.dsp-vsc-pss)
+[![Open VSX](https://img.shields.io/open-vsx/v/Darshan/dsp-vsc-pss?label=Open%20VSX)](https://open-vsx.org/extension/Darshan/dsp-vsc-pss)
+[![Open VSX Downloads](https://img.shields.io/open-vsx/dt/Darshan/dsp-vsc-pss?label=Open%20VSX%20Downloads)](https://open-vsx.org/extension/Darshan/dsp-vsc-pss)
 [![PSS Langserver](https://img.shields.io/badge/Based_On-PSS_Langserver-0F7C8D)](https://github.com/thisisthedarshan/pss-langserver)
 [![License](https://img.shields.io/github/license/thisisthedarshan/vscode-pss)](LICENSE)
 
-Welcome to the **PSS Support for VS Code** extension, your comprehensive toolkit for working with Accellera's Portable Stimulus Standard (PSS) specifications in the VS Code editor. This extension brings the power of modern editor features to PSS development, enabling you to write, format, and explore PSS code effortlessly.
+Language support for Accellera's [Portable Test and Stimulus Standard](https://www.accellera.org/downloads/standards/portable-stimulus) (PSS) in VS Code, following the PSS 3.1 language reference manual. It ships with the [PSS language server](https://github.com/thisisthedarshan/pss-langserver), so there is nothing else to install.
 
-## 🚀 Features
+## What it does
 
-### 🌟 Syntax Highlighting
+**Reading code**
 
-- Enjoy precise and vibrant syntax highlighting for all PSS constructs, including:
-  - Data types
-  - Keywords
-  - Operators
-  - Comments
-  - Embedded code (C and SystemVerilog)
+- Highlighting for all of PSS 3.1, including the embedded C, C++ and SystemVerilog in target templates, mustache expressions and directives in triple-quoted strings, and Doxygen comments.
+- Names are coloured by what they are (a component, an action, a buffer, an enum item, a template parameter...), worked out across the whole project, and `compile if` branches that are switched off are greyed out.
+- Hover on a name for its declaration and doc comment. Hover on a number for its value in decimal, hex and binary; click a bit to flip it.
+- Folding for blocks, triple-quoted strings and comments.
 
-### ✨ Snippets
+**Finding your way**
 
-- Boost your productivity with ready-to-use code snippets for:
-  - Components
-  - Functions
-  - Templates
-  - Control flow constructs (e.g., `if`, `foreach`, `while`)
+- Go to definition, type definition and implementation (the `extend` statements and derived types of a type), and find references, across files.
+- Errors and warnings as you type: syntax errors, names that don't resolve, types that don't match, values out of a field's domain, and more.
 
-### 🛠️ Code Formatting
+**Writing code**
 
-- Automatically format your PSS code to adhere to industry best practices.
-- Google C-style formatter support for C and embedded SystemVerilog code.
-- Ensures consistency and readability with:
-  - Proper indentation
-  - Alignment of comments and braces
+- Completion that knows the scope: members after `.`, package contents after `::`, what fits inside a constraint, Doxygen commands inside doc comments.
+- Signature help for functions, including the core library.
+- Over 100 snippets for PSS 3.1 constructs.
+- Generate a Doxygen comment for the declaration on the current line, and add or update a file header.
 
-### 🧠 Code Completion
+**Formatting**
 
-- Intelligent suggestions for PSS keywords, types, and functions as you type.
-- Support for built-in libraries and user-defined elements.
-- Signature help for built-in functions with parameter descriptions.
+- A formatter that only changes whitespace: braces in the Google style, a space after commas, optional alignment of `=`, `//` or any pattern you choose, and optional wrapping at a column limit. Strings, triple-quoted code and anything it cannot parse are left exactly as written.
 
-### 🔗 Embedded Code Support
+## Installing
 
-- Highlight and format embedded C and SystemVerilog code within PSS constructs.
-- Seamless integration for multi-language workflows.
+Search for **PSS** or `Darshan.dsp-vsc-pss` in the Extensions view (`Ctrl+Shift+X`), or get it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Darshan.dsp-vsc-pss) or [Open VSX](https://open-vsx.org/extension/Darshan/dsp-vsc-pss) (for VSCodium and other editors built on VS Code). The [install guide](INSTALL.md) covers installing a release file or building from source.
 
-### 📖 Documentation Comments
+## Projects and file lists
 
-- Enhanced support for `/** */` and `/* */` comments:
-  - Auto-alignment of `*` in multi-line comments.
-  - Formatting improvements for better readability.
+The extension indexes every `.pss` file in the workspace. To say which files make up a project, use a file list: a `.f` or `.psf` file that names `.pss` files and other lists, one or more per line:
 
-### 🔍 Additional Features
+```f
+common.f
+-f ip/blocks.f
+src/top.pss  src/env.pss
+$PROJ_ROOT/shared/types.pss
+```
 
-- Scope resolution highlighting (e.g., `x::y`).
-- Inheritance syntax highlighting (e.g., `: base_class`).
-- Triple-quoted and `{}`-enclosed string support for embedded languages.
-- Inline validation for unclosed comments and syntax issues.
+Only files named by the same list see each other. When the workspace has more than one top-level list, the status bar shows the one in use at the bottom right; click it, or run **PSS: Select Primary File List**, to switch.
 
-## 📥 Installation
+## Commands
 
-1. Install directly from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Darshan.dsp-vsc-pss).
-2. Follow the [Install Guide](INSTALL.md) to find more ways of installing.
+| Command | Keys |
+| --- | --- |
+| Add/Update File Header | `Ctrl+Shift+H` (`Cmd+Shift+H` on macOS) |
+| Generate Doxygen comments for a keyword on current line | `Ctrl+Shift+C` (`Cmd+Shift+C`) |
+| PSS: Select Primary File List | |
 
-## 📚 Learn More
+Formatting uses VS Code's own **Format Document** (`Shift+Alt+F`).
 
-- Explore the [Portable Stimulus Standard (PSS) Specification](https://www.accellera.org/activities/working-groups/portable-stimulus).
-- Read the official [PSS 3.0 Language Reference Manual](https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.0.pdf).
+## Settings
 
-## 💡 Usage Tips
+All settings are under **Extensions → PSS** in the settings page, where each formatting setting shows an example of what it changes.
 
-- Use the **Command Palette** (`Ctrl+Shift+P` or `Cmd+Shift+P` on macOS) to:
-  - Format your document (`Format Document`).
-  - Trigger snippets (`Insert Snippet`).
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `PSS.tabspaces` | `4` | Spaces per indent level. |
+| `PSS.formatPatterns` | `["=", "//"]` | Patterns lined up in a column across neighbouring lines. |
+| `PSS.alignScope` | `chunk` | `chunk`: a group of aligned lines ends after 3 lines without the pattern. `global`: the whole block lines up. |
+| `PSS.wrapAt` | `0` | Wrap long lines at this column; `0` never wraps. |
+| `PSS.autoFormatHeader` | `false` | Update the file header when formatting. |
+| `PSS.fileAuthor` | `""` | Author name for file headers. |
+| `PSS.primaryFileList` | `""` | The file list that is the project, when there are several. |
+| `PSS.checkForUpdates` | `true` | Say when a newer release is out on GitHub (fetches the public release list once per start, nothing else). |
+| `PSS.trace.server` | `off` | Log the messages between VS Code and the language server, for debugging. |
 
-## 🛠️ Contributing
+## Other editors
 
-This is a work-in-progress project and my first extension! I welcome feedback, suggestions, and contributions to improve this extension. Feel free to open an issue or submit a pull request on the [GitHub repository](https://github.com/thisisthedarshan/vscode-pss/issues/new).
+The language server works with any editor that speaks the Language Server Protocol. See its [IDE setup guide](https://github.com/thisisthedarshan/pss-langserver/blob/main/IDE-Setup.md) for Vim, Neovim, Emacs, Sublime Text and others.
 
-## 📜 License
+## Contributing
 
-This extension is released under the [MIT License](LICENSE).
+Bug reports, ideas and pull requests are welcome on [GitHub](https://github.com/thisisthedarshan/vscode-pss/issues). See the [changelog](CHANGELOG.md) for what changed in each release.
 
-The [Formatting Providers](./client/providers/) are a part of the [PSS Langserver](https://github.com/thisisthedarshan/pss-langserver) project, released under the same license as the server.
+## License
 
-The [Server](server/) is released under the [GPL-3.0 License](LICENSE-SERVER).
-
----
-
-### Thank You for Using PSS Support for VS Code! 🎉
+The extension is released under the [MIT License](LICENSE). The bundled language server, in [`server/`](server/), is released under the [GPL-3.0 License](LICENSE-SERVER).

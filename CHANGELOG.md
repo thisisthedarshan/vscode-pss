@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The bundled language server now formats with its new formatter: it changes only whitespace, never touches strings, triple-quoted code or lines it cannot parse, aligns patterns visually and wraps at **Wrap At** with call arguments one indent past the function name.
 - The bundled formatter keeps every blank line, keeps an inline covergroup's name on its closing brace line, and leaves the lines it cannot parse as written when it wraps.
 - The bundled language server reads file lists that name another list on its own line (`common.f`), and reports environment variables that are not set.
+- README and install guide rewritten: what the extension does today, projects and file lists, commands, a settings table, and Open VSX badges and install steps. The Marketplace downloads badge uses a service that still works (shields.io retired its Marketplace badges).
 
 ### Fixed
 

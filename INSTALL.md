@@ -1,35 +1,36 @@
-# Install instructions for VS Code extension for PSS
-
-There are 4 ways of installing the VS Code extension:
-
-## 1. Through the VS Code Marketplace
-
-- Open up VS Code and look for ***darshan.dsp-vsc-pss*** in the Extensions Tab (Ctrl+Shift+X).
-- Click Install
-
-## 2. Through Command
-
-In VS Code, *Launch VS Code Quick Open* (using **Ctrl+P**) and paste the following command: ```ext install darshan.dsp-vsc-pss```. Click Enter and the extension should be installed
-
-## 3. Through release
-
-- Get the release file
-  - Option 1 :
-    - Directly download the [latest release-pss-vsc.vsix](<https://github.com/thisisthedarshan/vscode-pss/releases/latest/download/release-pss-vsc.vsix>)
-  - Option 2 :
-    - Go to [Latest GitHub Release](https://github.com/thisisthedarshan/vscode-pss/releases/latest)
-    - Click on the Assets Dropdown
-    - Click on the **release-pss-vsc.vsix** file to download it
-- Run the command ```code --install-extension release-pss-vsc.vsix``` to install the downloaded extension
-
-## 4. From Source
-
-- Ensure that you have [NodeJS]() installed.
-- Clone the repository on your system.
-- Explore the source code (that's why we're here!)
-- Run ``npm install``
-- Install the [vsce](https://www.npmjs.com/package/vsce) node package using ``npm install @vscode/vsce``
-- Run ``npm run gen-release`` to create the **.vsix** file.
-- Install the package using ``code --install-extension release-pss-vsc.vsix``.
+# Installing PSS Support for VS Code
 
 ![Latest Release](https://img.shields.io/github/v/tag/thisisthedarshan/vscode-pss?style=for-the-badge&label=Latest%20Release)
+
+## From the Marketplace or Open VSX
+
+In VS Code, open the Extensions view (`Ctrl+Shift+X`), search for `Darshan.dsp-vsc-pss` and click **Install**. Or open Quick Open (`Ctrl+P`) and run:
+
+```text
+ext install darshan.dsp-vsc-pss
+```
+
+VSCodium and other editors built on VS Code install from [Open VSX](https://open-vsx.org/extension/Darshan/dsp-vsc-pss) the same way, from their Extensions view.
+
+## From a release file
+
+1. Download `release-pss-vsc.vsix` from the [latest release](https://github.com/thisisthedarshan/vscode-pss/releases/latest) ([direct link](https://github.com/thisisthedarshan/vscode-pss/releases/latest/download/release-pss-vsc.vsix)).
+2. Install it:
+
+   ```bash
+   code --install-extension release-pss-vsc.vsix
+   ```
+
+## From source
+
+You need [Node.js](https://nodejs.org/en/download) 18 or later and git. The language server is a git submodule, so clone with it:
+
+```bash
+git clone --recurse-submodules https://github.com/thisisthedarshan/vscode-pss.git
+cd vscode-pss
+npm install
+npm run gen-release
+code --install-extension release-pss-vsc.vsix
+```
+
+`npm run gen-release` builds the language server and its grammar, bundles everything and writes `release-pss-vsc.vsix`. While working on the extension, `npm run compile` rebuilds the bundle and `npm test` runs the tests; press `F5` in VS Code to try it in a new window.
