@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Folding: `{ }` blocks and triple-quoted strings fold whatever their indentation (the closing line stays visible), block comments fold as comments, and indentation folds too: a line folds the more indented lines after it, so a comment heading a group of indented declarations folds the group.
 - Settings page in three groups (Formatting, File Header, Language Server). Each formatting setting shows a before/after example, and there is a new **Align Scope** setting (`PSS.alignScope`: `chunk` or `global`) for which lines the format patterns line up across.
 - Primary file list: when the workspace has more than one file list (`.f`, `.psf`) that no other list includes, the status bar shows the one in use at the bottom right. Clicking it (or **PSS: Select Primary File List**) switches to another one, or to all of them, and saves the choice in the workspace setting `PSS.primaryFileList`.
+- **Go to Type Definition** and **Go to Implementations** from the bundled language server: the type of a field, handle, parameter or call, and the `extend` statements and derived types of a type.
 
 ### Changed
 
