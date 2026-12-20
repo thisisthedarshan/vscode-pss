@@ -10,5 +10,7 @@
 		"outDir": "../dist/",
 		"rootDir": ".",
 		"sourceMap": false
-	}
+	},
+	/* Tests run with node --test, which runs TypeScript itself */
+	"exclude": ["test"]
 }
