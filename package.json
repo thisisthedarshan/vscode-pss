@@ -291,7 +291,12 @@
           ]
         }
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "[pss]": {
+        "editor.wordBasedSuggestions": "off"
+      }
+    }
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",

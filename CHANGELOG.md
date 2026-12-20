@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The extension ships the new Tree-sitter based language server. `esbuild.js` bundles the client and the server (the `server` submodule) into one file each, and copies the server's two WebAssembly files (`web-tree-sitter.wasm` and the PSS grammar, `tree-sitter-pss.wasm`) next to them, so the package carries no `node_modules` (17 files, about 465 KB).
 - Build scripts: `npm run build-server` installs and builds the server in `server/`, grammar included; `npm run compile` type-checks the client and bundles both; `vsce package` (`vscode:prepublish`) builds the server that is checked out in `server/` and no longer updates the submodule first: run `npm run update-server` (or `full-build`) for that.
 - `antlr4` and `lodash.debounce` are no longer dependencies, and `@vscode/vsce` is updated to 4.x (3.x fails to start on Node 26).
+- Word-based suggestions are off by default in PSS files (`[pss]` `editor.wordBasedSuggestions`), so completion shows only what the language server offers; inside doc comments that is Doxygen commands and `@param` names, not words from the file.
 
 ### Fixed
 
