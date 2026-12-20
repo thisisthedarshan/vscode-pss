@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `antlr4` and `lodash.debounce` are no longer dependencies, and `@vscode/vsce` is updated to 4.x (3.x fails to start on Node 26).
 - Word-based suggestions are off by default in PSS files (`[pss]` `editor.wordBasedSuggestions`), so completion shows only what the language server offers; inside doc comments that is Doxygen commands and `@param` names, not words from the file.
 - The bundled language server now formats with its new formatter: it changes only whitespace, never touches strings, triple-quoted code or lines it cannot parse, aligns patterns visually and wraps at **Wrap At** with call arguments one indent past the function name.
+- The bundled formatter keeps every blank line, keeps an inline covergroup's name on its closing brace line, and leaves the lines it cannot parse as written when it wraps.
 
 ### Fixed
 
