@@ -109,66 +109,98 @@
         "when": "editorTextFocus"
       }
     ],
-    "configuration": {
-      "title": "PSS Support",
-      "properties": {
-        "PSS.tabspaces": {
-          "scope": "resource",
-          "type": "number",
-          "default": 4,
-          "maximum": 9,
-          "minimum": 1,
-          "description": "Define the number of tab-spaces to use for indentation when formatting the document."
-        },
-        "PSS.fileAuthor": {
-          "scope": "resource",
-          "type": "string",
-          "default": "",
-          "description": "The author name to be used in automated file headers"
-        },
-        "PSS.formatPatterns": {
-          "scope": "resource",
-          "type": "array",
-          "items": {
-            "type": "string"
+    "configuration": [
+      {
+        "title": "Formatting",
+        "order": 0,
+        "properties": {
+          "PSS.tabspaces": {
+            "scope": "resource",
+            "type": "number",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 9,
+            "order": 0,
+            "markdownDescription": "Spaces per indent level. Braces open on the line of their header (Google style), and each `{ }` block is indented one level.\n\n**Before**\n```pss\ncomponent dma_c\n{\nint channels;\n}\n```\n**After** (4)\n```pss\ncomponent dma_c {\n    int channels;\n}\n```"
           },
-          "default": [
-            "=",
-            "//"
-          ],
-          "description": "Format given patterns in the source files - neatly organizes them in a single line, if split across 2 or more lines.",
-          "markdownDescription": "## Pattern-Based Text Formatter\n\nThis feature formats text by aligning specific patterns within the content. It identifies instances of the given pattern and adjusts the surrounding text so that the patterns are neatly aligned across consecutive lines.\n### Example\n\nGiven the following text (with pattern `=`):\n\n```\n    int a = 10;\n    int test = 69;\n    int unique = 42*10;\n```\n\nAfter formatting, it produces:\n\n```\n    int a      = 10;\n    int test   = 69;\n    int unique = 42*10;\n```"
-        },
-        "PSS.autoFormatHeader": {
-          "scope": "resource",
-          "type": "boolean",
-          "default": false,
-          "description": "Auto-format pss file headers and add if it doesn't exist.",
-          "markdownDescription": "### Doxygen Header Generation\n\nWhen enabled, this tool automatically generates a Doxygen header for the specified file.The generated header includes:\n\n- **@file**: Specifies the file name.\n- **@author**: Specifies the author of the file (from settings).\n- **@brief**: Provides a placeholder for a brief description(initially empty).\n- **@date**: Records the file's creation date.\n- **Last Modified on**: Updates with the last modified date each time the file is modified.\n\n---\nThis header is either added to new files or updated on subsequent file modifications, ensuring that the file's metadata remains current."
-        },
-        "PSS.wrapAt": {
-          "scope": "resource",
-          "type": [
-            null,
-            "number"
-          ],
-          "default": null,
-          "description": "Wrap code at this character limit - 0/null meaning no wrap. Expects width to be at least 69 characters if wrapping is enabled.",
-          "markdownDescription": "Controls the maximum number of characters per line before wrapping code. Set to `0` to disable wrapping. If enabled, the value must be at least 69 characters to ensure readable formatting.\n\n**Example**:\n- **Setting**: `80`\n- **Before**:\n  ```typescript\n  let veryLongVariableName = someVeryLongFunctionCall(withMultipleParameters, toDemonstrate, wrappingBehavior);\n  ```\n- **After**:\n  ```typescript\n  let veryLongVariableName = someVeryLongFunctionCall(withMultipleParameters,\n      toDemonstrate, wrappingBehavior);\n  ```\nWrapped lines are indented twice the normal level for clarity.",
-          "minimum": null
-        },
-        "PSS.trace.server": {
-          "type": "string",
-          "enum": [
-            "off",
-            "messages",
-            "verbose"
-          ],
-          "default": "off",
-          "description": "[Debug] Enable/disable LSP server message tracing for PSS."
+          "PSS.formatPatterns": {
+            "scope": "resource",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "=",
+              "//"
+            ],
+            "order": 1,
+            "markdownDescription": "Tokens to line up across nearby lines, aligned in the order listed (so `//` lines up after `=` has moved). A pattern matches whole tokens only: `=` never matches `<=`, `==` or `+=`, and only the outermost one on a line aligns. Alignment is visual: tabs and wide characters are measured as the editor shows them. Leave the list empty to align nothing.\n\n**Before**\n```pss\nint a = 1; // first\nint max_burst = 16; // beats\n```\n**After** (`=`, `//`)\n```pss\nint a         = 1;  // first\nint max_burst = 16; // beats\n```"
+          },
+          "PSS.alignScope": {
+            "scope": "resource",
+            "type": "string",
+            "enum": [
+              "chunk",
+              "global"
+            ],
+            "default": "chunk",
+            "order": 2,
+            "enumDescriptions": [
+              "Align lines that are close together: a group ends after 3 lines in a row without the pattern (comment lines do not count), or where the indentation or the { } block changes.",
+              "Align every line of the same { } block and indentation, however far apart."
+            ],
+            "markdownDescription": "Which lines the patterns of **Format Patterns** line up across.\n\n**chunk**: a group ends after 3 lines without the pattern\n```pss\nint a  = 1;\nint bb = 2;\nf();\nf();\nf();\nint ccc = 3;\n```\n**global**: the whole block lines up\n```pss\nint a   = 1;\nint bb  = 2;\nf();\nf();\nf();\nint ccc = 3;\n```"
+          },
+          "PSS.wrapAt": {
+            "scope": "resource",
+            "type": [
+              "number",
+              "null"
+            ],
+            "default": null,
+            "minimum": 0,
+            "order": 3,
+            "markdownDescription": "Wrap lines wider than this many columns. Empty or `0`: never wrap. Values from 1 to 68 count as 69.\n\nA long call is broken after `(` and after each comma, one argument per line, starting one indent past the function name. Without a call, the line breaks before its lowest-precedence operators (`||` before `&&`, and so on). Strings and comments are never split, so a line can stay longer than the limit.\n\n**Before**\n```pss\nresult = compute_checksum(buffer_address_register, buffer_length_in_bytes, seed);\n```\n**After** (69)\n```pss\nresult = compute_checksum(\n             buffer_address_register,\n             buffer_length_in_bytes,\n             seed);\n```"
+          }
+        }
+      },
+      {
+        "title": "File Header",
+        "order": 1,
+        "properties": {
+          "PSS.autoFormatHeader": {
+            "scope": "resource",
+            "type": "boolean",
+            "default": false,
+            "order": 0,
+            "markdownDescription": "### Doxygen Header Generation\n\nWhen enabled, this tool automatically generates a Doxygen header for the specified file. The generated header includes:\n\n- **@file**: Specifies the file name.\n- **@author**: Specifies the author of the file (from settings).\n- **@brief**: Provides a placeholder for a brief description (initially empty).\n- **@date**: Records the file's creation date.\n- **Last Modified on**: Updates with the last modified date each time the file is modified.\n\n---\nThis header is either added to new files or updated on subsequent file modifications, ensuring that the file's metadata remains current.\n\nThe header is updated each time the document is formatted."
+          },
+          "PSS.fileAuthor": {
+            "scope": "resource",
+            "type": "string",
+            "default": "",
+            "order": 1,
+            "markdownDescription": "The name written after `@author` in file headers (see **Auto Format Header**, and the *Add/Update File Header* command)."
+          }
+        }
+      },
+      {
+        "title": "Language Server",
+        "order": 2,
+        "properties": {
+          "PSS.trace.server": {
+            "type": "string",
+            "enum": [
+              "off",
+              "messages",
+              "verbose"
+            ],
+            "default": "off",
+            "description": "[Debug] Enable/disable LSP server message tracing for PSS."
+          }
         }
       }
-    },
+    ],
     "documentFormattingProvider": true,
     "semanticTokenTypes": [
       {

@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Value hints (`@default`, `@range`, `@min`, `@max`) are also highlighted in the brief and description of a doc comment, where they describe the declaration itself (a field or constant); there a `@range` needs two bounds or brackets. In `@return`, `@note` and other section paragraphs they stay plain text, as the language server reads them.
 - Flip a bit of a number from its hover: each bit of the binary representation is a link, and clicking it rewrites the literal in its own style (base, hex case, digits, underscores, size, `'s`) and shows the hover again. The language server renders the hover and says which literal and which bit (a minus counts when it is a sign, as in `v += -5` or `a - -5`, not in `a-5` or `v -= 5`); the extension works out the new text itself. Hovers may run only this command (`pss.number.flipBit`), never any other, and it acts only on links carrying a secret this window gives its language server, so a command link written in a doc comment does nothing. It also checks that the literal still reads as it did. `npm test` runs the tests of the literal rewriting.
 - Folding: `{ }` blocks and triple-quoted strings fold whatever their indentation (the closing line stays visible), block comments fold as comments, and indentation folds too: a line folds the more indented lines after it, so a comment heading a group of indented declarations folds the group.
+- Settings page in three groups (Formatting, File Header, Language Server). Each formatting setting shows a before/after example, and there is a new **Align Scope** setting (`PSS.alignScope`: `chunk` or `global`) for which lines the format patterns line up across.
 
 ### Changed
 
@@ -33,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Build scripts: `npm run build-server` installs and builds the server in `server/`, grammar included; `npm run compile` type-checks the client and bundles both; `vsce package` (`vscode:prepublish`) builds the server that is checked out in `server/` and no longer updates the submodule first: run `npm run update-server` (or `full-build`) for that.
 - `antlr4` and `lodash.debounce` are no longer dependencies, and `@vscode/vsce` is updated to 4.x (3.x fails to start on Node 26).
 - Word-based suggestions are off by default in PSS files (`[pss]` `editor.wordBasedSuggestions`), so completion shows only what the language server offers; inside doc comments that is Doxygen commands and `@param` names, not words from the file.
+- The bundled language server now formats with its new formatter: it changes only whitespace, never touches strings, triple-quoted code or lines it cannot parse, aligns patterns visually and wraps at **Wrap At** with call arguments one indent past the function name.
 
 ### Fixed
 
@@ -49,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Parenthesized expressions inside template parameter defaults (`bool b = (w > 10)`) no longer close the parameter list.
 - The `@param` snippet is gone. VS Code offered it in every comment, plain `//` ones included, and it always added `@default 0` and `@range 0..15` lines. Inside a doc comment the language server completes `@param` and the names still to document.
 - After a bit is flipped from the number hover, the hover shows the new value. VS Code's Show Hover only focuses a hover that is already open, so the old one stayed; it is now closed and asked for again.
+- The *Add/Update File Header* command read a setting that does not exist (`PSS.author`), so the author was always empty; it now reads `PSS.fileAuthor`.
 
 ### Changed
 

@@ -49,7 +49,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 			/* Fetch Author info */
 			const config = vscode.workspace.getConfiguration('PSS');
-			const authorName = config.get<string>('author');
+			const authorName = config.get<string>('fileAuthor');
 
 			// Format the content with the updated header
 			const updatedContent = formatFileHeader(content, fileName, creationDate, lastModifiedDate, authorName);
