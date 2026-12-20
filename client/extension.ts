@@ -13,6 +13,7 @@ import {
 import { DoxygenGenerationRequest, RequestDoxygenGeneration } from './types';
 import { statSync } from 'fs-extra';
 import { formatFileHeader, formatDate } from './providers/headerFormatter';
+import { FLIP_BIT_COMMAND, flipBitToken, registerNumberBits } from './providers/numberBits';
 
 let client: LanguageClient;
 
@@ -94,6 +95,9 @@ export function activate(context: vscode.ExtensionContext) {
 		})
 	);
 
+	/* Flipping a bit of a number from its hover */
+	registerNumberBits(context);
+
 	/*********		Server Part		********/
 	// The server is implemented in node
 	const serverModule = context.asAbsolutePath(
@@ -144,9 +148,15 @@ export function activate(context: vscode.ExtensionContext) {
 				return next(document, position, token);
 			}
 		},
+		/* Hovers may run this one command (the number hover's bit links), and no other */
+		markdown: {
+			isTrusted: { enabledCommands: [FLIP_BIT_COMMAND] }
+		},
 		initializationOptions: {
 			/* This extension contributes the PSS token types (component, action, ...): ask the server for them */
 			semanticTokenTypes: 'pss',
+			/* Links on the bits of a number's hover: they run this command, with this window's token */
+			numberBitEdits: { command: FLIP_BIT_COMMAND, token: flipBitToken },
 			capabilities: {
 				textDocument: {
 					definition: {
