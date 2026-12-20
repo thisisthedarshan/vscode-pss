@@ -883,14 +883,5 @@
       " * @param ${2:name} ${3:description}",
       " */"
     ]
-  },
-  "doc param": {
-    "prefix": "@param",
-    "description": "Doxygen parameter with a default and range",
-    "body": [
-      "@param ${1:name} ${2:description}",
-      "* @default ${3:0}",
-      "* @range ${4:0..15}"
-    ]
   }
 }
