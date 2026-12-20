@@ -237,6 +237,58 @@
         }
       ]
     },
+    "doc-value-hints-own": {
+      "patterns": [
+        {
+          "name": "meta.doc.default.pss",
+          "match": "(?<![^\\s*!/(\\[])([@\\\\]default)\\s+((?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*))",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-value"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "meta.doc.range.pss",
+          "match": "(?<![^\\s*!/(\\[])([@\\\\]range)\\s+((?:[\\[(][^\\])]*[\\])]|(?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*)\\s*(?:\\.\\.|:|,|-|\\bto\\b)\\s*(?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*)))",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-value"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "meta.doc.range.pss",
+          "match": "(?<![^\\s*!/(\\[])([@\\\\](?:min|max))\\s+((?:\"[^\"]*\"|\\{[^}]*\\}|[-+]?[\\w.']+(?:::[\\w.']+)*))",
+          "captures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#doc-value"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
     "doc-markdown": {
       "patterns": [
         {
@@ -902,6 +954,9 @@
               "include": "#doc-decoration"
             },
             {
+              "include": "#doc-value-hints-own"
+            },
+            {
               "include": "#doc-inline"
             }
           ]
@@ -947,6 +1002,23 @@
             },
             {
               "include": "#doc-value-hints"
+            },
+            {
+              "include": "#doc-inline"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](?:deprecated|attention|copyright|exception|important|invariant|authors|remarks|returns|version|warning|author|remark|result|return|retval|throws|since|throw|date|note|post|test|todo|bug|par|pre))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "(?=\\*/)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+          "patterns": [
+            {
+              "include": "#doc-decoration"
             },
             {
               "include": "#doc-inline"
@@ -1013,6 +1085,9 @@
               "name": "meta.separator.markdown.pss"
             }
           }
+        },
+        {
+          "include": "#doc-value-hints-own"
         },
         {
           "include": "#doc-decoration"
@@ -1411,6 +1486,9 @@
               "include": "#doc-decoration"
             },
             {
+              "include": "#doc-value-hints-own"
+            },
+            {
               "include": "#doc-inline"
             }
           ]
@@ -1456,6 +1534,23 @@
             },
             {
               "include": "#doc-value-hints"
+            },
+            {
+              "include": "#doc-inline"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![^\\s*!/(\\[])([@\\\\](?:deprecated|attention|copyright|exception|important|invariant|authors|remarks|returns|version|warning|author|remark|result|return|retval|throws|since|throw|date|note|post|test|todo|bug|par|pre))\\b",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.class.doxygen.pss"
+            }
+          },
+          "end": "(?=^(?!\\s*//[/!]))|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*$)|(?=(?<![^\\s*!/(\\[])[@\\\\](?:protectedsection|hidecallergraph|hideinitializer|showinitializer|tableofcontents|enddocbookonly|privatesection|hidecallgraph|includelineno|nosubgrouping|publicsection|snippetlineno|subsubsection|endlatexonly|callergraph|copydetails|docbookonly|dontinclude|endhtmlonly|endinternal|endparblock|endverbatim|relatedalso|relatesalso|addtogroup|deprecated|endmanonly|endrtfonly|endxmlonly|headerfile|implements|includedoc|snippetdoc|subsection|attention|callgraph|copybrief|copyright|exception|hiderefby|interface|invariant|latexonly|namespace|paragraph|protected|showrefby|weakgroup|category|defgroup|hiderefs|htmlonly|internal|mainpage|memberof|overload|parblock|property|protocol|showrefs|skipline|startuml|verbatim|xrefitem|authors|copydoc|details|diafile|dotfile|endcode|endcond|example|extends|include|ingroup|manonly|mscfile|package|private|related|relates|remarks|returns|rtfonly|section|snippet|typedef|version|warning|xmlonly|anchor|author|elseif|enddot|endmsc|enduml|public|remark|result|return|retval|static|struct|throws|tparam|brief|class|endif|ifnot|image|param|short|since|throw|union|until|code|cond|date|else|enum|file|line|name|note|page|post|pure|skip|test|todo|arg|bug|def|dot|msc|par|pre|see|var|fn|if|li|sa)\\b)|(?=^(?:\\s*\\*+(?=\\s)|\\s*//[/!]<?)?\\s*(?:`{3,}|~{3,}|#{1,6}\\s|[-+]\\s|-#\\s|\\d+[.)]\\s|>\\s))",
+          "patterns": [
+            {
+              "include": "#doc-decoration"
             },
             {
               "include": "#doc-inline"
@@ -1524,6 +1619,9 @@
           }
         },
         {
+          "include": "#doc-value-hints-own"
+        },
+        {
           "include": "#doc-decoration"
         },
         {
@@ -1558,6 +1656,9 @@
               "patterns": [
                 {
                   "include": "#doc-decoration"
+                },
+                {
+                  "include": "#doc-value-hints-own"
                 },
                 {
                   "include": "#doc-inline"
@@ -1599,6 +1700,9 @@
               "patterns": [
                 {
                   "include": "#doc-decoration"
+                },
+                {
+                  "include": "#doc-value-hints-own"
                 },
                 {
                   "include": "#doc-inline"

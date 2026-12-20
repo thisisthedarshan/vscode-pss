@@ -95,7 +95,8 @@ int after_line_fence;
 /// action open_in_line_doc {
 int after_open_line_fence;
 
-// Parameter hints: @default/@range/@min/@max only inside a @param or \param paragraph, in any order.
+// Value hints: @default/@range/@min/@max inside a @param or \param paragraph, in any order, for that parameter;
+// in the brief or description for the declaration itself; plain text in other sections.
 /**
  * Brief.
  * @param my_var this is the variable input for xyz
@@ -108,5 +109,18 @@ int after_open_line_fence;
  * @return nothing
  * @default 3 after return stays plain
  */
-/** @range 1-20 with no param stays plain */
+/** @range 1-20 on a function is a hint the server reports as unused */
 function void hints(int my_var, int depth, int r);
+struct hinted_s {
+  /** Burst length. @range 1..16 @default 4 */
+  int burst;
+  /**
+   * Queue depth.
+   * @range [0..32)
+   * @min 0 @max 31
+   */
+  int depth;
+  /** @range is a word, so this stays plain */
+  int plain;
+  int lane; ///< lane index @range 0..3
+}

@@ -145,6 +145,8 @@ export function activate(context: vscode.ExtensionContext) {
 			}
 		},
 		initializationOptions: {
+			/* This extension contributes the PSS token types (component, action, ...): ask the server for them */
+			semanticTokenTypes: 'pss',
 			capabilities: {
 				textDocument: {
 					definition: {

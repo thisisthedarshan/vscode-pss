@@ -120,9 +120,10 @@ repo = {}
 # Block docs  /** ... */  /*! ... */  /*****...banner...****/  (and member docs /**< ... */)  and line docs  /// ...  //! ...  (///<).
 # Inside them: Doxygen commands (\cmd or @cmd), @param/@tparam names and directions, an automatic brief
 # (first sentence, as with JAVADOC_AUTOBRIEF) or an explicit @brief paragraph, Markdown (emphasis, code,
-# headings, lists, quotes, links, fenced code), Doxygen HTML tags, and parameter value hints: @default, @range,
-# @min and @max, recognised only inside a @param/\param paragraph (after it, in any order, until a blank line or
-# the next section command). Fenced code and @code blocks are highlighted as PSS (or C/C++/SV by language).
+# headings, lists, quotes, links, fenced code), Doxygen HTML tags, and value hints: @default, @range, @min and
+# @max, inside a @param/\param paragraph (after it, in any order, until a blank line or the next section command)
+# for that parameter, or in the brief and description for the declaration itself (there a @range needs two
+# bounds or brackets, as the language server reads it). Fenced code and @code blocks are highlighted as PSS (or C/C++/SV by language).
 DOC_LEAD = r'(?<![^\s*!/(\[])'                    # a command follows whitespace, '*', '!', '/', '(' or '['
 DOC_DECOR = r'(?:\s*\*+(?=\s)|\s*//[/!]<?)'        # ' * ' decoration of a block line, '///' of a line doc
 DOC_SECTION = alt('''brief short param tparam return returns result retval throw throws exception arg li
@@ -143,6 +144,8 @@ img ins kbd li ol p pre s small span strike strong sub sup table td th tr tt u u
 DOC_VALUE = r'''(?:"[^"]*"|\{[^}]*\}|[-+]?[\w.']+(?:::[\w.']+)*)'''
 DOC_RANGE = rf'(?:[\[(][^\])]*[\])]|{DOC_VALUE}(?:\s*(?:\.\.|:|,|-|\bto\b)\s*{DOC_VALUE})?)'
 PARAM_CMD = r'param|tparam|arg'
+SECTION_PARAS = alt('''return returns result retval throw throws exception deprecated note warning attention important
+remark remarks pre post invariant since version author authors date copyright todo bug test par'''.split())
 
 repo['doc-value'] = {'patterns': inc('numbers', 'string-double') + [
     r('constant.language.boolean.pss', match=r'\b(?:true|false)\b'),
@@ -159,6 +162,17 @@ repo['doc-value-hints'] = {'patterns': [
     r('meta.doc.default.pss', match=rf'{DOC_LEAD}([@\\]default)\s+({DOC_VALUE})',
       captures=caps('storage.type.class.doxygen.pss', pats('doc-value'))),
     r('meta.doc.range.pss', match=rf'{DOC_LEAD}([@\\]range)\s+({DOC_RANGE})',
+      captures=caps('storage.type.class.doxygen.pss', pats('doc-value'))),
+    r('meta.doc.range.pss', match=rf'{DOC_LEAD}([@\\](?:min|max))\s+({DOC_VALUE})',
+      captures=caps('storage.type.class.doxygen.pss', pats('doc-value'))),
+]}
+
+# outside a @param paragraph: the declaration's own hints (a field, a constant); a range needs two bounds or brackets
+DOC_RANGE_OWN = rf'(?:[\[(][^\])]*[\])]|{DOC_VALUE}\s*(?:\.\.|:|,|-|\bto\b)\s*{DOC_VALUE})'
+repo['doc-value-hints-own'] = {'patterns': [
+    r('meta.doc.default.pss', match=rf'{DOC_LEAD}([@\\]default)\s+({DOC_VALUE})',
+      captures=caps('storage.type.class.doxygen.pss', pats('doc-value'))),
+    r('meta.doc.range.pss', match=rf'{DOC_LEAD}([@\\]range)\s+({DOC_RANGE_OWN})',
       captures=caps('storage.type.class.doxygen.pss', pats('doc-value'))),
     r('meta.doc.range.pss', match=rf'{DOC_LEAD}([@\\](?:min|max))\s+({DOC_VALUE})',
       captures=caps('storage.type.class.doxygen.pss', pats('doc-value'))),
@@ -275,7 +289,7 @@ def doc_body(kind):
         # explicit brief paragraph
         r(None, begin=rf'{DOC_LEAD}([@\\](?:brief|short))\b', beginCaptures=caps('storage.type.class.doxygen.pss'),
           end=para_end, contentName='meta.paragraph.brief.pss strong.brief.pss',
-          patterns=inc('doc-decoration', 'doc-inline')),
+          patterns=inc('doc-decoration', 'doc-value-hints-own', 'doc-inline')),
         # @param[in,out] a, b  description   /   @tparam T description
         r('meta.paragraph.param.doxygen.pss',
           begin=rf'{DOC_LEAD}([@\\](?:{PARAM_CMD}))(?:\s*(\[)\s*((?:in|out)(?:\s*,?\s*(?:in|out))?)\s*(\]))?'
@@ -286,6 +300,9 @@ def doc_body(kind):
                              {'patterns': [r('variable.parameter.pss', match=rf'{ID}|\.\.\.'),
                                            r('punctuation.separator.comma.pss', match=',')]}),
           end=para_end, patterns=inc('doc-decoration', 'doc-value-hints', 'doc-inline')),
+        # other section paragraphs (@return, @note, ...): no value hints inside, as the language server reads them
+        r(None, begin=rf'{DOC_LEAD}([@\\](?:{SECTION_PARAS}))\b', beginCaptures=caps('storage.type.class.doxygen.pss'),
+          end=para_end, patterns=inc('doc-decoration', 'doc-inline')),
         # line-start Markdown: headings, list bullets, block quotes, rules
         r(None, match=rf'^({DOC_DECOR})?\s*(#{{1,6}})\s+({NOT_END}*?)(?:\s+#+)?\s*(?=\*/|$)',
           captures=caps('punctuation.definition.comment.documentation.pss',
@@ -302,10 +319,10 @@ def doc_body(kind):
                         'punctuation.definition.quote.begin.markdown.pss')),
         r(None, match=rf'^({DOC_DECOR})?\s*((?:-\s*){{3,}}|(?:_\s*){{3,}})$',
           captures=caps('punctuation.definition.comment.documentation.pss', 'meta.separator.markdown.pss')),
-    ] + inc('doc-decoration', 'doc-inline')
+    ] + inc('doc-value-hints-own', 'doc-decoration', 'doc-inline')
     brief = r(None, begin=rf'\G(?!\s*(?:\*+\s+)?[@\\](?:{DOC_SECTION})\b)(?!\s*(?:`{{3,}}|~{{3,}}))',
               end=rf'(?<=[.!?])(?=\s)|{para_end}', contentName='meta.paragraph.brief.pss strong.brief.pss',
-              patterns=inc('doc-decoration', 'doc-inline'))
+              patterns=inc('doc-decoration', 'doc-value-hints-own', 'doc-inline'))
     return brief, rules
 
 

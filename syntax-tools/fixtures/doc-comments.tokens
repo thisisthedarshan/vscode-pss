@@ -401,65 +401,122 @@
 96:5 "after_open_line_fence" meta.declaration.variable.pss
 96:26 ";" punctuation.terminator.statement.pss
 98:1 "//" comment.line.double-slash.pss punctuation.definition.comment.pss
-98:3 " Parameter hints: @default/@range/@min/@max only inside a @param or \\param paragraph, in any order." comment.line.double-slash.pss
-99:1 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
-100:1 " *" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss punctuation.definition.comment.documentation.pss
-100:3 " Brief." comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
-101:1 " *" comment.block.documentation.pss punctuation.definition.comment.documentation.pss
-101:4 "@param" comment.block.documentation.pss meta.paragraph.param.doxygen.pss storage.type.class.doxygen.pss
-101:11 "my_var" comment.block.documentation.pss meta.paragraph.param.doxygen.pss variable.parameter.pss
-101:17 " this is the variable input for xyz" comment.block.documentation.pss meta.paragraph.param.doxygen.pss
-102:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-102:4 "@default" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss storage.type.class.doxygen.pss
-102:13 "1" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss constant.numeric.decimal.pss
+98:3 " Value hints: @default/@range/@min/@max inside a @param or \\param paragraph, in any order, for that parameter;" comment.line.double-slash.pss
+99:1 "//" comment.line.double-slash.pss punctuation.definition.comment.pss
+99:3 " in the brief or description for the declaration itself; plain text in other sections." comment.line.double-slash.pss
+100:1 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
+101:1 " *" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss punctuation.definition.comment.documentation.pss
+101:3 " Brief." comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
+102:1 " *" comment.block.documentation.pss punctuation.definition.comment.documentation.pss
+102:4 "@param" comment.block.documentation.pss meta.paragraph.param.doxygen.pss storage.type.class.doxygen.pss
+102:11 "my_var" comment.block.documentation.pss meta.paragraph.param.doxygen.pss variable.parameter.pss
+102:17 " this is the variable input for xyz" comment.block.documentation.pss meta.paragraph.param.doxygen.pss
 103:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-103:4 "@range" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
-103:11 "1" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
-103:12 "-" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss keyword.operator.range.pss
-103:13 "20" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
+103:4 "@default" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss storage.type.class.doxygen.pss
+103:13 "1" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss constant.numeric.decimal.pss
 104:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-104:4 "\\param" comment.block.documentation.pss meta.paragraph.param.doxygen.pss storage.type.class.doxygen.pss
-104:11 "depth" comment.block.documentation.pss meta.paragraph.param.doxygen.pss variable.parameter.pss
-104:16 " FIFO depth" comment.block.documentation.pss meta.paragraph.param.doxygen.pss
+104:4 "@range" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
+104:11 "1" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
+104:12 "-" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss keyword.operator.range.pss
+104:13 "20" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
 105:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-105:6 "@max" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
-105:11 "16" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
-105:14 "@min" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
-105:19 "1" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
+105:4 "\\param" comment.block.documentation.pss meta.paragraph.param.doxygen.pss storage.type.class.doxygen.pss
+105:11 "depth" comment.block.documentation.pss meta.paragraph.param.doxygen.pss variable.parameter.pss
+105:16 " FIFO depth" comment.block.documentation.pss meta.paragraph.param.doxygen.pss
 106:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-106:6 "@default" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss storage.type.class.doxygen.pss
-106:15 "4" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss constant.numeric.decimal.pss
+106:6 "@max" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
+106:11 "16" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
+106:14 "@min" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
+106:19 "1" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
 107:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-107:4 "@param" comment.block.documentation.pss meta.paragraph.param.doxygen.pss storage.type.class.doxygen.pss
-107:11 "r" comment.block.documentation.pss meta.paragraph.param.doxygen.pss variable.parameter.pss
-107:13 "@range" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
-107:20 "[" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss punctuation.section.brackets.pss
-107:21 "0" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.octal.pss
-107:22 ".." comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss keyword.operator.range.pss
-107:24 "7" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
-107:25 "]" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss punctuation.section.brackets.pss
-107:27 "@default" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss storage.type.class.doxygen.pss
-107:36 "0" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss constant.numeric.octal.pss
+107:6 "@default" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss storage.type.class.doxygen.pss
+107:15 "4" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss constant.numeric.decimal.pss
 108:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
-108:4 "@return" comment.block.documentation.pss storage.type.class.doxygen.pss
-108:11 " nothing" comment.block.documentation.pss
-109:1 " *" comment.block.documentation.pss punctuation.definition.comment.documentation.pss
-109:3 " @default 3 after return stays plain" comment.block.documentation.pss
-110:2 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
-111:1 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
-111:4 " @range 1-20 with no param stays plain " comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
-111:43 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
-112:1 "function" meta.function.pss storage.type.function.pss
-112:10 "void" meta.function.pss storage.type.primitive.pss
-112:15 "hints" meta.function.pss entity.name.function.pss
-112:20 "(" punctuation.section.parens.pss
-112:21 "int" storage.type.primitive.pss
-112:25 "my_var" 
-112:31 "," punctuation.separator.comma.pss
-112:33 "int" storage.type.primitive.pss
-112:37 "depth" 
-112:42 "," punctuation.separator.comma.pss
-112:44 "int" storage.type.primitive.pss
-112:48 "r" 
-112:49 ")" punctuation.section.parens.pss
-112:50 ";" punctuation.terminator.statement.pss
+108:4 "@param" comment.block.documentation.pss meta.paragraph.param.doxygen.pss storage.type.class.doxygen.pss
+108:11 "r" comment.block.documentation.pss meta.paragraph.param.doxygen.pss variable.parameter.pss
+108:13 "@range" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss storage.type.class.doxygen.pss
+108:20 "[" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss punctuation.section.brackets.pss
+108:21 "0" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.octal.pss
+108:22 ".." comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss keyword.operator.range.pss
+108:24 "7" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss constant.numeric.decimal.pss
+108:25 "]" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.range.pss punctuation.section.brackets.pss
+108:27 "@default" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss storage.type.class.doxygen.pss
+108:36 "0" comment.block.documentation.pss meta.paragraph.param.doxygen.pss meta.doc.default.pss constant.numeric.octal.pss
+109:1 " *" comment.block.documentation.pss meta.paragraph.param.doxygen.pss punctuation.definition.comment.documentation.pss
+109:4 "@return" comment.block.documentation.pss storage.type.class.doxygen.pss
+109:11 " nothing" comment.block.documentation.pss
+110:1 " *" comment.block.documentation.pss punctuation.definition.comment.documentation.pss
+110:3 " @default 3 after return stays plain" comment.block.documentation.pss
+111:2 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
+112:1 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
+112:5 "@range" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss storage.type.class.doxygen.pss
+112:12 "1" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss constant.numeric.decimal.pss
+112:13 "-" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss keyword.operator.range.pss
+112:14 "20" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss constant.numeric.decimal.pss
+112:16 " on a function is a hint the server reports as unused " comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
+112:70 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
+113:1 "function" meta.function.pss storage.type.function.pss
+113:10 "void" meta.function.pss storage.type.primitive.pss
+113:15 "hints" meta.function.pss entity.name.function.pss
+113:20 "(" punctuation.section.parens.pss
+113:21 "int" storage.type.primitive.pss
+113:25 "my_var" 
+113:31 "," punctuation.separator.comma.pss
+113:33 "int" storage.type.primitive.pss
+113:37 "depth" 
+113:42 "," punctuation.separator.comma.pss
+113:44 "int" storage.type.primitive.pss
+113:48 "r" 
+113:49 ")" punctuation.section.parens.pss
+113:50 ";" punctuation.terminator.statement.pss
+114:1 "struct" meta.declaration.pss storage.type.struct.pss
+114:8 "hinted_s" meta.declaration.pss entity.name.type.struct.pss
+114:17 "{" punctuation.section.braces.pss
+115:3 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
+115:6 " Burst length." comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
+115:21 "@range" comment.block.documentation.pss meta.doc.range.pss storage.type.class.doxygen.pss
+115:28 "1" comment.block.documentation.pss meta.doc.range.pss constant.numeric.decimal.pss
+115:29 ".." comment.block.documentation.pss meta.doc.range.pss keyword.operator.range.pss
+115:31 "16" comment.block.documentation.pss meta.doc.range.pss constant.numeric.decimal.pss
+115:34 "@default" comment.block.documentation.pss meta.doc.default.pss storage.type.class.doxygen.pss
+115:43 "4" comment.block.documentation.pss meta.doc.default.pss constant.numeric.decimal.pss
+115:45 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
+116:3 "int" meta.declaration.variable.pss storage.type.primitive.pss
+116:7 "burst" meta.declaration.variable.pss
+116:12 ";" punctuation.terminator.statement.pss
+117:3 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
+118:1 "   *" comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss punctuation.definition.comment.documentation.pss
+118:5 " Queue depth." comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
+119:1 "   *" comment.block.documentation.pss punctuation.definition.comment.documentation.pss
+119:6 "@range" comment.block.documentation.pss meta.doc.range.pss storage.type.class.doxygen.pss
+119:13 "[" comment.block.documentation.pss meta.doc.range.pss punctuation.section.brackets.pss
+119:14 "0" comment.block.documentation.pss meta.doc.range.pss constant.numeric.octal.pss
+119:15 ".." comment.block.documentation.pss meta.doc.range.pss keyword.operator.range.pss
+119:17 "32" comment.block.documentation.pss meta.doc.range.pss constant.numeric.decimal.pss
+119:19 ")" comment.block.documentation.pss meta.doc.range.pss punctuation.section.brackets.pss
+120:1 "   *" comment.block.documentation.pss punctuation.definition.comment.documentation.pss
+120:6 "@min" comment.block.documentation.pss meta.doc.range.pss storage.type.class.doxygen.pss
+120:11 "0" comment.block.documentation.pss meta.doc.range.pss constant.numeric.octal.pss
+120:13 "@max" comment.block.documentation.pss meta.doc.range.pss storage.type.class.doxygen.pss
+120:18 "31" comment.block.documentation.pss meta.doc.range.pss constant.numeric.decimal.pss
+121:4 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
+122:3 "int" meta.declaration.variable.pss storage.type.primitive.pss
+122:7 "depth" meta.declaration.variable.pss
+122:12 ";" punctuation.terminator.statement.pss
+123:3 "/**" comment.block.documentation.pss punctuation.definition.comment.begin.documentation.pss
+123:6 " @range is a word, so this stays plain " comment.block.documentation.pss meta.paragraph.brief.pss strong.brief.pss
+123:45 "*/" comment.block.documentation.pss punctuation.definition.comment.end.documentation.pss
+124:3 "int" meta.declaration.variable.pss storage.type.primitive.pss
+124:7 "plain" meta.declaration.variable.pss
+124:12 ";" punctuation.terminator.statement.pss
+125:3 "int" meta.declaration.variable.pss storage.type.primitive.pss
+125:7 "lane" meta.declaration.variable.pss
+125:11 ";" punctuation.terminator.statement.pss
+125:13 "///" comment.line.documentation.pss punctuation.definition.comment.documentation.pss
+125:16 "<" comment.line.documentation.pss punctuation.definition.comment.member.pss
+125:17 " lane index " comment.line.documentation.pss meta.paragraph.brief.pss strong.brief.pss
+125:29 "@range" comment.line.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss storage.type.class.doxygen.pss
+125:36 "0" comment.line.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss constant.numeric.octal.pss
+125:37 ".." comment.line.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss keyword.operator.range.pss
+125:39 "3" comment.line.documentation.pss meta.paragraph.brief.pss strong.brief.pss meta.doc.range.pss constant.numeric.decimal.pss
+126:1 "}" punctuation.section.braces.pss

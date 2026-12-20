@@ -169,7 +169,129 @@
         }
       }
     },
-    "documentFormattingProvider": true
+    "documentFormattingProvider": true,
+    "semanticTokenTypes": [
+      {
+        "id": "component",
+        "superType": "class",
+        "description": "A component type"
+      },
+      {
+        "id": "action",
+        "superType": "class",
+        "description": "An action type"
+      },
+      {
+        "id": "monitor",
+        "superType": "class",
+        "description": "A monitor type"
+      },
+      {
+        "id": "covergroup",
+        "superType": "class",
+        "description": "A covergroup type"
+      },
+      {
+        "id": "buffer",
+        "superType": "struct",
+        "description": "A buffer flow-object type"
+      },
+      {
+        "id": "stream",
+        "superType": "struct",
+        "description": "A stream flow-object type"
+      },
+      {
+        "id": "state",
+        "superType": "struct",
+        "description": "A state flow-object type"
+      },
+      {
+        "id": "resource",
+        "superType": "struct",
+        "description": "A resource type"
+      },
+      {
+        "id": "coverpoint",
+        "superType": "property",
+        "description": "A coverpoint or cross"
+      }
+    ],
+    "semanticTokenModifiers": [
+      {
+        "id": "inactive",
+        "description": "Code in a compile if branch that is not taken"
+      },
+      {
+        "id": "random",
+        "description": "A rand field"
+      },
+      {
+        "id": "enumTyped",
+        "description": "A field, variable or parameter of an enum type"
+      },
+      {
+        "id": "structTyped",
+        "description": "A field, variable or parameter of a struct type"
+      },
+      {
+        "id": "componentTyped",
+        "description": "A field, variable or parameter of a component type"
+      },
+      {
+        "id": "actionTyped",
+        "description": "A field, variable or parameter of an action type"
+      },
+      {
+        "id": "flowObjectTyped",
+        "description": "A field, variable or parameter of a buffer, stream or state type"
+      },
+      {
+        "id": "resourceTyped",
+        "description": "A field, variable or parameter of a resource type"
+      },
+      {
+        "id": "collectionTyped",
+        "description": "A field, variable or parameter of an array, list, map or set type"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "pss",
+        "scopes": {
+          "component": [
+            "entity.name.type.class.component.pss"
+          ],
+          "action": [
+            "entity.name.type.action.pss"
+          ],
+          "monitor": [
+            "entity.name.type.monitor.pss"
+          ],
+          "covergroup": [
+            "entity.name.type.class.covergroup.pss"
+          ],
+          "buffer": [
+            "entity.name.type.struct.buffer.pss"
+          ],
+          "stream": [
+            "entity.name.type.struct.stream.pss"
+          ],
+          "state": [
+            "entity.name.type.struct.state.pss"
+          ],
+          "resource": [
+            "entity.name.type.struct.resource.pss"
+          ],
+          "coverpoint": [
+            "variable.other.coverpoint.pss"
+          ],
+          "comment.inactive": [
+            "comment.block.inactive.pss"
+          ]
+        }
+      }
+    ]
   },
   "devDependencies": {
     "@types/antlr4": "^4.11.6",
