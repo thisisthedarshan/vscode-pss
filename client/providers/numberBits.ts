@@ -78,7 +78,14 @@ async function flipBit(arg: unknown): Promise<void> {
 	if (editor) {
 		const at = range.start.translate(0, Math.max(0, arg.text.length - 1));
 		await vscode.window.showTextDocument(doc, { viewColumn: editor.viewColumn, selection: new vscode.Range(at, at) });
-		await vscode.commands.executeCommand('editor.action.showHover');
+		// "Show or Focus Hover" only focuses a hover that is open, old text and all:
+		// close it, then show it without focus, which asks for the hover again
+		try {
+			await vscode.commands.executeCommand('editor.action.hideHover');
+		} catch {
+			// older VS Code: no such command; noAutoFocus below still asks again
+		}
+		await vscode.commands.executeCommand('editor.action.showHover', { focus: 'noAutoFocus' });
 	}
 }
 

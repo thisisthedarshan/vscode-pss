@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Symbol declarations (`symbol s (int n) { ... }`) now use the function-name scope, matching their call sites (`s(3);`).
 - Parenthesized expressions inside template parameter defaults (`bool b = (w > 10)`) no longer close the parameter list.
 - The `@param` snippet is gone. VS Code offered it in every comment, plain `//` ones included, and it always added `@default 0` and `@range 0..15` lines. Inside a doc comment the language server completes `@param` and the names still to document.
+- After a bit is flipped from the number hover, the hover shows the new value. VS Code's Show Hover only focuses a hover that is already open, so the old one stayed; it is now closed and asked for again.
 
 ### Changed
 
