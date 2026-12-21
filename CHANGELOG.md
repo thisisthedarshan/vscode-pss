@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `npm test` finds the tests on Node 24, which does not take a folder as a test path, so the release workflow runs them.
 - The `extend` snippet offered the literal text `|component,action|` instead of a choice; it now offers every extendable type.
 - The `exec init` snippet (not an exec kind in PSS 3.1) is replaced by `exec init_up` and `exec init_down`, and the missing `pre_body`, `run_start`, `run_end` kinds are added.
 - Pressing Enter in block comments: no more stray indentation after `/**` (it only splits around an auto-closed ` */`), blank ` *` lines keep their asterisk, and the line after ` */` lines up with the comment again. Comment lines no longer affect auto-indentation of the code around them.

@@ -379,7 +379,7 @@
     "build-server": "cd server && npm ci --no-audit --no-fund && npm run rebuild",
     "compile": "npm run check-types && node esbuild.js",
     "check-types": "tsc --noEmit -p client",
-    "test": "node --test client/test/",
+    "test": "node --test \"client/test/*.test.ts\"",
     "full-build": "npm run update-server && npm run build-server && npm run rebuild",
     "clean": "rm -fr ./dist/*",
     "rebuild": "npm run clean && npm run compile",
