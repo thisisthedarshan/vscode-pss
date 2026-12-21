@@ -1,0 +1,54 @@
+# Publishes the extension to the Visual Studio Marketplace when a release is
+# published on GitHub, with Marketplace Trusted Publishing (OIDC): no token is
+# stored in the repository. The policy on the Marketplace names this file.
+name: Publish to the Marketplace
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    # A pre-release on GitHub publishes nothing.
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to attach the .vsix to the release
+      id-token: write # for the Marketplace's OIDC token exchange
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive # the language server, bundled into the extension
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false # never use caching in release builds
+
+      - name: Check that the release tag matches the version in package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::The release tag is $TAG, but package.json says $version."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npm test
+
+      # vscode:prepublish builds the language server in server/ (its grammar's
+      # WebAssembly module included) and bundles it with the client.
+      - name: Package
+        run: npx vsce package --out release-pss-vsc.vsix
+
+      - name: Publish to the Marketplace
+        run: npx vsce publish --oidc --packagePath release-pss-vsc.vsix
+
+      - name: Attach the package to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" release-pss-vsc.vsix --clobber
