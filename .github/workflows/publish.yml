@@ -1,6 +1,8 @@
 # Publishes the extension to the Visual Studio Marketplace when a release is
-# published on GitHub, with Marketplace Trusted Publishing (OIDC): no token is
-# stored in the repository. The policy on the Marketplace names this file.
+# published on GitHub (pushing a tag, or saving a draft, does not run it), with
+# Marketplace Trusted Publishing (OIDC): no token is stored in the repository.
+# The policy on the Marketplace names this file. The .vsix on the GitHub
+# release is built and attached by hand.
 name: Publish to the Marketplace
 
 on:
@@ -13,7 +15,7 @@ jobs:
     if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     permissions:
-      contents: write # to attach the .vsix to the release
+      contents: read
       id-token: write # for the Marketplace's OIDC token exchange
     steps:
       - uses: actions/checkout@v6
@@ -41,14 +43,5 @@ jobs:
 
       # vscode:prepublish builds the language server in server/ (its grammar's
       # WebAssembly module included) and bundles it with the client.
-      - name: Package
-        run: npx vsce package --out release-pss-vsc.vsix
-
       - name: Publish to the Marketplace
-        run: npx vsce publish --oidc --packagePath release-pss-vsc.vsix
-
-      - name: Attach the package to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" release-pss-vsc.vsix --clobber
+        run: npx vsce publish --oidc
