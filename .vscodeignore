@@ -26,3 +26,5 @@ syntax-tools/**
 # But not these: the extension's own licenses
 !LICENSE
 !LICENSE-SERVER
+# and the changelog, which the Marketplace and the Extensions view show
+!CHANGELOG.md

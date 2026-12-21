@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
 ### Added
 
 - Snippets for most PSS 3.1 constructs (102 in all): object kinds (`stream`, `state`, `resource`, `monitor`, `enum`, `typedef`, `symbol`), pools and binds, overrides, flow and resource references, collection fields, constraints (`dist`, `unique`, `forall`, `soft`, `default`, implication), activity statements (`do`/`do with`, `parallel` with join specs, `schedule`, weighted `select`, `repeat`, `foreach`, `match`, `replicate`, `atomic`), monitor statements (`concat`, `overlap`, `eventually`, `cover`), covergroups, every exec kind plus target-template and `{% %}` directive snippets, functions (`pure`, `import`, `target`, `export action`), `compile if/has/assert`, `message()`, and a Doxygen comment (`/**`). Two file templates (`pss package file`, `pss top file`) are offered by "Snippets: Fill File with Snippet".
@@ -41,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The bundled formatter keeps every blank line, keeps an inline covergroup's name on its closing brace line, and leaves the lines it cannot parse as written when it wraps.
 - The bundled language server reads file lists that name another list on its own line (`common.f`), and reports environment variables that are not set.
 - README and install guide rewritten: what the extension does today, projects and file lists, commands, a settings table, and Open VSX badges and install steps. The Marketplace downloads badge uses a service that still works (shields.io retired its Marketplace badges).
+- The bundled language server is [pss-langserver 0.5.0](https://github.com/thisisthedarshan/pss-langserver/releases/tag/v0.5.0).
 
 ### Fixed
 
@@ -58,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `@param` snippet is gone. VS Code offered it in every comment, plain `//` ones included, and it always added `@default 0` and `@range 0..15` lines. Inside a doc comment the language server completes `@param` and the names still to document.
 - After a bit is flipped from the number hover, the hover shows the new value. VS Code's Show Hover only focuses a hover that is already open, so the old one stayed; it is now closed and asked for again.
 - The *Add/Update File Header* command read a setting that does not exist (`PSS.author`), so the author was always empty; it now reads `PSS.fileAuthor`.
+- The changelog is in the package again, so the Marketplace and the Extensions view show it: `.vscodeignore` left out every Markdown file but the README.
 
 ### Changed
 
