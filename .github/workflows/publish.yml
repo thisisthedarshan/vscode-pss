@@ -1,9 +1,9 @@
-# Publishes the extension to the Visual Studio Marketplace when a release is
-# published on GitHub (pushing a tag, or saving a draft, does not run it), with
-# Marketplace Trusted Publishing (OIDC): no token is stored in the repository.
-# The policy on the Marketplace names this file. The .vsix on the GitHub
-# release is built and attached by hand.
-name: Publish to the Marketplace
+# Publishes the extension to the Visual Studio Marketplace and to Open VSX when
+# a release is published on GitHub (pushing a tag, or saving a draft, does not
+# run it), with each registry's trusted publishing (OIDC): no token is stored in
+# the repository. The trusted publishers on both registries name this file. The
+# .vsix on the GitHub release is built and attached by hand.
+name: Publish to the Marketplace and Open VSX
 
 on:
   release:
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # for the Marketplace's OIDC token exchange
+      id-token: write # for the registries' OIDC token exchanges
     steps:
       - uses: actions/checkout@v6
         with:
@@ -42,6 +42,15 @@ jobs:
       - run: npm test
 
       # vscode:prepublish builds the language server in server/ (its grammar's
-      # WebAssembly module included) and bundles it with the client.
+      # WebAssembly module included) and bundles it with the client. Both
+      # registries get this one package.
+      - name: Package
+        run: npx vsce package --out "$RUNNER_TEMP/extension.vsix"
+
+      # --skip-duplicate: a run re-run after one registry failed skips the
+      # registry that already has this version.
       - name: Publish to the Marketplace
-        run: npx vsce publish --oidc
+        run: npx vsce publish --oidc --skip-duplicate --packagePath "$RUNNER_TEMP/extension.vsix"
+
+      - name: Publish to Open VSX
+        run: npx ovsx publish --trusted-publishing --skip-duplicate --packagePath "$RUNNER_TEMP/extension.vsix"
