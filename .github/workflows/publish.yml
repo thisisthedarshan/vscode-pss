@@ -3,26 +3,30 @@
 # run it), with each registry's trusted publishing (OIDC): no token is stored in
 # the repository. The trusted publishers on both registries name this file. The
 # .vsix on the GitHub release is built and attached by hand.
+#
+# Two jobs: `build` runs the builds and the tests, `publish` only sends what it
+# made to the registries. Actions are named by commit; the comment has the version.
 name: Publish to the Marketplace and Open VSX
 
 on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  build:
     # A pre-release on GitHub publishes nothing.
     if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write # for the registries' OIDC token exchanges
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           submodules: recursive # the language server, bundled into the extension
+          persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
           package-manager-cache: false # never use caching in release builds
@@ -47,10 +51,40 @@ jobs:
       - name: Package
         run: npx vsce package --out "$RUNNER_TEMP/extension.vsix"
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension
+          path: ${{ runner.temp }}/extension.vsix
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # for the registries' OIDC token exchanges
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # vsce and ovsx, at the versions in package-lock.json.
+      - run: npm ci --ignore-scripts
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: extension
+          path: ${{ runner.temp }}
+
       # --skip-duplicate: a run re-run after one registry failed skips the
       # registry that already has this version.
       - name: Publish to the Marketplace
-        run: npx vsce publish --oidc --skip-duplicate --packagePath "$RUNNER_TEMP/extension.vsix"
+        run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath "$RUNNER_TEMP/extension.vsix"
 
       - name: Publish to Open VSX
-        run: npx ovsx publish --trusted-publishing --skip-duplicate --packagePath "$RUNNER_TEMP/extension.vsix"
+        run: npx --no-install ovsx publish --trusted-publishing --skip-duplicate --packagePath "$RUNNER_TEMP/extension.vsix"
