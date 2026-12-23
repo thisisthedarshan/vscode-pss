@@ -58,3 +58,16 @@ test('tabs count to the tab size', () => {
 	assert.deepEqual(foldingRanges('a\n\tb\n    c\nd', 4).map((f) => [f.start, f.end]), [[0, 2]]);
 	assert.deepEqual(foldingRanges('a\n\tb\n        c\nd', 4).map((f) => [f.start, f.end]), [[0, 2], [1, 2]]);
 });
+
+test('indentation folds of a long file: as many as there are lines, in linear time', () => {
+	const n = 200000;
+	const t = performance.now();
+	const folds = foldingRanges(Array.from({ length: n }, (_, i) => ' '.repeat(i % 200) + 'a').join('\n'));
+	assert.ok(performance.now() - t < 2000);
+	assert.equal(folds.length, n - n / 200);
+	assert.deepEqual([folds[0], folds[1]], [{ start: 0, end: 199 }, { start: 1, end: 199 }]);
+	// ever deeper
+	const t2 = performance.now();
+	foldingRanges('\t'.repeat(1) + Array.from({ length: 4000 }, (_, i) => ' '.repeat(i) + 'a').join('\n'));
+	assert.ok(performance.now() - t2 < 2000);
+});

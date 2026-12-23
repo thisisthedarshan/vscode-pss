@@ -55,3 +55,9 @@ test('flipBit: bits that cannot change, and arguments that make no sense', () =>
 	assert.equal(flipBit('5', 0, 144), undefined); // past the widths that get links
 	assert.equal(flipBit('a', 0, 8), undefined);
 });
+
+test('flipBit: a literal with an enormous size', () => {
+	assert.equal(flipBit("99999999999'h1", 3, 128), "99999999999'h9");
+	assert.equal(flipBit("500000000'h1", 3, 128), "500000000'h9");
+	assert.equal(flipBit("128'h1", 3, 128), "128'h9");
+});

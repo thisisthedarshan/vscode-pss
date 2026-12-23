@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The release workflow builds and tests the extension in one job and publishes it in another, and names the actions it uses by commit.
+- `SECURITY.md` says how to report a vulnerability.
+
+### Fixed
+
+- The file header: `$&`, `$'` and the like in a header or an author name stay as written. They copied parts of the file into it.
+- Folding works in files of hundreds of thousands of lines, and takes time in proportion to their length.
+- Flipping a bit of a number with an enormous size (`500000000'h1`) works. It ended in an error.
+- Highlighting keeps up with very long names, rows of backticks and rows of `<`, and `ref` in `function ref T f()` is no longer half highlighted as a type.
+- The language server's fixes: file lists, special files, very large constants, long expressions and long doc comments no longer stop it (see its change log).
+- Development packages that were not used are gone (`ts-loader`, `@vscode/test-cli`, `@types/mocha`, `glob`, `path`), and the others are up to date.
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

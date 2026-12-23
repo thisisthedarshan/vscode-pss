@@ -111,9 +111,8 @@ export function flipBit(text: string, bit: number, width: number): string | unde
 	}
 	const one = 1n << BigInt(bit);
 	if (lit.size !== undefined) {
-		const mask = (1n << BigInt(lit.size)) - 1n;
 		// not with a minus, not past its size, and not when it does not fit its size
-		if (lit.minus || bit >= lit.size || lit.value > mask) {
+		if (lit.minus || bit >= lit.size || lit.value.toString(2).length > lit.size) {
 			return undefined;
 		}
 		return lit.prefix + digitsLike(lit, lit.value ^ one);

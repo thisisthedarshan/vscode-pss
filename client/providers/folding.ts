@@ -77,10 +77,9 @@ export function foldingRanges(text: string, tabSize = 4): Fold[] {
 			}
 		}
 	}
-	folds.push(...indentFolds(text, tabSize));
 	// one range a line: the longest
 	const best = new Map<number, Fold>();
-	for (const f of folds) {
+	for (const f of folds.concat(indentFolds(text, tabSize))) {
 		const b = best.get(f.start);
 		if (!b || f.end > b.end) {
 			best.set(f.start, f);
@@ -103,23 +102,25 @@ function indentFolds(text: string, tabSize: number): Fold[] {
 		return w;
 	});
 	const folds: Fold[] = [];
-	for (let i = 0; i < indents.length; i++) {
-		if (indents[i] < 0) {
-			continue;
-		}
-		let last = i;
-		for (let j = i + 1; j < indents.length; j++) {
-			if (indents[j] < 0) {
-				continue;
+	// the lines whose fold is still open, ever more indented, and the last line that is not blank
+	const open: number[] = [];
+	let last = -1;
+	const closeDownTo = (indent: number): void => {
+		while (open.length && indents[open[open.length - 1]] >= indent) {
+			const start = open.pop()!;
+			if (last > start) {
+				folds.push({ start, end: last });
 			}
-			if (indents[j] <= indents[i]) {
-				break;
-			}
-			last = j;
 		}
-		if (last > i) {
-			folds.push({ start: i, end: last });
+	};
+	indents.forEach((indent, i) => {
+		if (indent < 0) {
+			return;
 		}
-	}
+		closeDownTo(indent);
+		open.push(i);
+		last = i;
+	});
+	closeDownTo(0);
 	return folds;
 }

@@ -29,9 +29,12 @@ def alt(words):
 ID = r'[A-Za-z_][A-Za-z0-9_]*'
 ESC = r'\\[!-~]+'                       # 4.3 escaped identifier (ends at whitespace)
 NAME = rf'(?:{ID}|{ESC})'
+# A name on its own, tried only where a word starts: inside a long word each letter would read the rest again.
+WORD_START = r'(?<![A-Za-z0-9_])'
+WHOLE_NAME = rf'(?:{WORD_START}{ID}|{ESC})'
 NOT_KW = rf'(?!(?:{alt(KEYWORDS)})\b)'
-QID = rf'(?:::\s*)?{NOT_KW}{ID}(?:\s*::\s*{ID})*'   # B.19 type_identifier (without template values)
-TARGS = r'\s*<[^;{}()]*>'                            # template_param_value_list (single line, greedy)
+QID = rf'{WORD_START}(?<!::)(?:::\s*)?{NOT_KW}{ID}(?:\s*::\s*{ID})*'   # B.19 type_identifier (without template values)
+TARGS = r'\s*<[^;{}()]{0,1000}>'                     # template_param_value_list (single line, greedy; bounded, or a row of `<` is slow)
 DIMS = r'\s*\[[^\[\]]*\]'
 DOMAIN = r'\s*\b(in)\s*(\[[^\[\]]*\])'
 
@@ -180,7 +183,7 @@ repo['doc-value-hints-own'] = {'patterns': [
 
 NOT_END = r'(?:(?!\*/).)'   # inline spans never run past the end of a block comment
 repo['doc-markdown'] = {'patterns': [
-    r('markup.inline.raw.string.pss', match=r'(`+)(?!`)(.+?)(?<!`)(\1)(?!`)',
+    r('markup.inline.raw.string.pss', match=r'(?<!`)(`+)(?!`)(.+?)(?<!`)(\1)(?!`)',
       captures=caps('punctuation.definition.raw.pss', None, 'punctuation.definition.raw.pss')),
     r('markup.bold.markdown.pss markup.italic.markdown.pss',
       match=rf'(?<![\w*])(\*\*\*|___)(?=[^\s*_])({NOT_END}+?)(?<=[^\s*_])\1(?![\w*/])',
@@ -211,7 +214,7 @@ repo['doc-markdown'] = {'patterns': [
                     'punctuation.definition.link.pss')),
     r('markup.underline.link.markdown.pss', match=r'''\b(?:https?|ftp)://[^\s<>()\[\]"'`]*[^\s<>()\[\]"'`.,;:*]'''),
     # Doxygen HTML subset
-    r('meta.tag.inline.html.pss', match=rf'(</?)({DOC_HTML})\b((?:[^>*]|\*(?!/))*?)(/?>)',
+    r('meta.tag.inline.html.pss', match=rf'(</?)({DOC_HTML})\b((?:[^<>*]|\*(?!/))*?)(/?>)',
       captures=caps('punctuation.definition.tag.begin.pss', 'entity.name.tag.html.pss',
                     {'patterns': [r('entity.other.attribute-name.html.pss', match=r'[\w-]+(?==)'),
                                   r('string.quoted.double.html.pss', match=r'"[^"]*"')]},
@@ -498,7 +501,7 @@ repo['typedef'] = r('meta.typedef.pss', begin=r'\b(typedef)\b', end=';',
                     beginCaptures=caps('storage.type.typedef.pss'),
                     endCaptures={'0': {'name': 'punctuation.terminator.statement.pss'}},
                     patterns=inc('comments') + [
-                        r(None, match=rf'({NAME})\s*(?=;)', captures=caps('entity.name.type.typedef.pss')),
+                        r(None, match=rf'({WHOLE_NAME})\s*(?=;)', captures=caps('entity.name.type.typedef.pss')),
                     ] + inc('type-names', 'expression'))
 
 # ---- enum (B.13 enum_declaration, B.1 extend enum) --------------------------------------------------------
@@ -609,7 +612,7 @@ repo['declarations'] = {'patterns': [
 ]}
 
 # ---- Functions (B.5) -------------------------------------------------------------------------------------
-repo['function-name'] = r(None, match=rf'({NAME})\s*(?=\()', captures=caps('entity.name.function.pss'))
+repo['function-name'] = r(None, match=rf'({WHOLE_NAME})\s*(?=\()', captures=caps('entity.name.function.pss'))
 repo['function-declaration'] = r('meta.function.pss', begin=r'\b(function)\b', end=r'(?=[(;{=])',
                                  beginCaptures=caps('storage.type.function.pss'),
                                  patterns=inc('comments', 'function-name') + [
@@ -737,7 +740,7 @@ repo['builtins'] = {'patterns': [
     r(None, match=r'\b(instance_id|initial|comp|prev|uid)\b(?!\s*\()', captures=caps('variable.language.builtin.pss')),
 ]}
 repo['scope-resolution'] = {'patterns': [
-    r(None, match=rf'({ID})\s*(?=(?:<[^<>;{{}}]*>)?\s*::)',
+    r(None, match=rf'{WORD_START}({ID})(?=\s*(?:<[^<>;{{}}]*>\s*)?::)',
       captures=caps({'patterns': inc('builtins') + [r('entity.name.namespace.pss', match='.+')]})),
     r(None, match=r'(::)\s*(\*)', captures=caps('punctuation.separator.scope-resolution.pss', 'keyword.operator.wildcard.pss')),
     r('punctuation.separator.scope-resolution.pss', match='::'),
