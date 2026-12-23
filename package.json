@@ -351,16 +351,13 @@
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
-    "@types/mocha": "^10.0.9",
     "@types/node": "20.x",
     "@types/vscode": "^1.95.0",
     "@typescript-eslint/eslint-plugin": "^8.10.0",
     "@typescript-eslint/parser": "^8.7.0",
-    "@vscode/test-cli": "^0.0.10",
     "esbuild": "^0.25.0",
     "eslint": "^9.13.0",
     "ovsx": "^1.5.0",
-    "ts-loader": "^9.5.1",
     "typescript": "^5.7.2"
   },
   "dependencies": {
@@ -368,8 +365,6 @@
     "@types/vscode": "^1.95.0",
     "@vscode/vsce": "^4.1.1",
     "fs-extra": "^11.3.0",
-    "glob": "^11.0.0",
-    "path": "^0.12.7",
     "vscode-languageclient": "^9.0.1",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-textdocument": "^1.0.12"
@@ -388,5 +383,10 @@
     "syntax:generate": "python3 syntax-tools/generate.py",
     "syntax:check": "npm --prefix syntax-tools run check",
     "gen-release": "rm -f release-pss-vsc.vsix && vsce package && cp $(ls -t *.vsix | head -n 1) release-pss-vsc.vsix && echo Release created"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
